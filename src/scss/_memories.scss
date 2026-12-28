@@ -1417,6 +1417,129 @@ body.grid-theme .next-btn {
   100% { opacity: 0; transform: translate(-50%, -36px) scale(1.25); }
 }
 
+// Spinning Vinyl Disc Music Button
+.music-toggle {
+  display: none;
+  align-items: center;
+  gap: 0.65rem;
+
+  .vinyl-disc {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fbbf24 0 28%, #111827 30% 65%, #374151 67% 100%);
+    border: 1.5px solid rgba(255, 255, 255, 0.55);
+    display: inline-block;
+    flex-shrink: 0;
+  }
+
+  &.is-playing .vinyl-disc {
+    animation: vinylSpin 2.6s linear infinite;
+  }
+}
+
+@keyframes vinylSpin {
+  to { transform: rotate(360deg); }
+}
+
+// Stationery Modal with Washi Tape
+.stationery-modal {
+  background: #fffbeb !important;
+  border: 2.5px solid #333 !important;
+  box-shadow: 6px 6px 0 #ff7882 !important;
+  position: relative;
+
+  .stationery-tape {
+    position: absolute;
+    top: -16px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 96px;
+    pointer-events: none;
+  }
+
+  .stationery-sticker {
+    position: absolute;
+    bottom: -14px;
+    right: -12px;
+    width: 52px;
+    pointer-events: none;
+  }
+}
+
+// Tappable Corner Mascot
+.mascot-buddy {
+  position: fixed;
+  bottom: 1.4rem;
+  right: 1.4rem;
+  z-index: 30;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  user-select: none;
+
+  img {
+    width: 66px;
+    height: auto;
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.25));
+    transition: transform 0.2s ease;
+  }
+
+  &:hover img { transform: scale(1.08) rotate(-4deg); }
+  &.bounce img { animation: mascotHop 0.35s ease; }
+
+  .mascot-bubble {
+    background: #fff;
+    color: #333;
+    border: 2px solid #333;
+    border-radius: 14px;
+    padding: 0.35rem 0.85rem;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 1.15rem;
+    box-shadow: 2px 2px 0 #ff7882;
+    margin-bottom: 0.35rem;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 580px) {
+    bottom: 0.8rem;
+    right: 0.8rem;
+    img { width: 50px; }
+    .mascot-bubble { font-size: 1rem; padding: 0.25rem 0.65rem; }
+  }
+}
+
+@keyframes mascotHop {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px) scale(1.08); }
+}
+
+// Soft Floating Ribbons & Butterflies on Grid Card
+.card-floaties {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+
+  span {
+    position: absolute;
+    bottom: -30px;
+    font-size: 1.8rem;
+    opacity: 0.65;
+    animation: floatyRise 8s linear infinite;
+  }
+}
+
+@keyframes floatyRise {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+  15% { opacity: 0.7; }
+  85% { opacity: 0.65; }
+  100% { transform: translateY(-95vh) rotate(24deg); opacity: 0; }
+}
+
 // Photo Lightbox
 .lightbox-img {
   width: 100%;

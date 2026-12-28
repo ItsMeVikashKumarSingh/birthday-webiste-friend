@@ -160,16 +160,42 @@ const setupAllScenes = () => {
   const musicToggle = document.getElementById("musicToggle");
 
   if (musicToggle) {
-    musicToggle.style.display = "block";
+    musicToggle.style.display = "inline-flex";
+    const label = musicToggle.querySelector(".music-label");
+    music.addEventListener("play", () => musicToggle.classList.add("is-playing"));
+    music.addEventListener("pause", () => musicToggle.classList.remove("is-playing"));
     musicToggle.onclick = () => {
       manuallyMuted = !manuallyMuted;
       if (manuallyMuted) {
         music.pause();
-        musicToggle.textContent = "🔇 Music Off";
+        musicToggle.classList.remove("is-playing");
+        if (label) label.textContent = "Music Off";
       } else {
         music.play().catch(() => {});
-        musicToggle.textContent = "🔊 Music On";
+        musicToggle.classList.add("is-playing");
+        if (label) label.textContent = "Music On";
       }
+    };
+  }
+
+  // Tappable Corner Mascot
+  const mascot = document.getElementById("mascotBuddy");
+  const mascotBubble = document.getElementById("mascotBubble");
+  const mascotLines = [
+    "happy 15th!! ✨",
+    "main character energy 😎",
+    "enjoy today!! 🎀",
+    "zero stress today 🌿",
+    "chapter 15 slay 🦋"
+  ];
+  let mIdx = 0;
+  if (mascot && mascotBubble) {
+    mascot.onclick = () => {
+      mIdx = (mIdx + 1) % mascotLines.length;
+      mascotBubble.textContent = mascotLines[mIdx];
+      mascot.classList.remove("bounce");
+      void mascot.offsetWidth;
+      mascot.classList.add("bounce");
     };
   }
 

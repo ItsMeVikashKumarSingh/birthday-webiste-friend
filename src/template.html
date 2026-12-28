@@ -43,7 +43,10 @@
     <div class="top-progress" aria-hidden="true"><div class="top-progress-fill" id="topProgressFill"></div></div>
     <div class="scene-counter" id="sceneCounter">SCENE 0 OF 8</div>
     <div class="sound-hint" id="soundHint">(SOUND ON, IF YOU CAN)</div>
-    <button class="music-toggle" id="musicToggle" title="Toggle Music">🔊 Music On</button>
+    <button class="music-toggle is-playing" id="musicToggle" title="Toggle Music">
+      <span class="vinyl-disc" aria-hidden="true"></span>
+      <span class="music-label">Music On</span>
+    </button>
 
     <!-- Realistic SVG Matchstick -->
     <div class="floating-match" id="floatingMatch" aria-hidden="true">
@@ -186,6 +189,16 @@
           <img src="./resources/munna/1.png" alt="" class="bunting-left" />
           <img src="./resources/munna/1.png" alt="" class="bunting-right" />
         </div>
+        <div class="card-floaties" aria-hidden="true">
+          <span style="left:8%; animation-delay:0s;">🎀</span>
+          <span style="left:22%; animation-delay:1.4s;">🦋</span>
+          <span style="left:78%; animation-delay:0.8s;">✨</span>
+          <span style="left:90%; animation-delay:2.1s;">🦋</span>
+        </div>
+        <div class="mascot-buddy" id="mascotBuddy" title="Tap me!">
+          <span class="mascot-bubble" id="mascotBubble">happy 15th!! ✨</span>
+          <img src="./resources/stickers/cat-glasses.webp" alt="Mascot" />
+        </div>
         <div class="munna-card-layout">
           <div class="munna-left">
             <div class="munna-title-wrap">
@@ -309,15 +322,17 @@
       </div>
     </div>
 
-    <!-- Birthday Message Modal -->
+    <!-- Birthday Message Modal (Stationery Card) -->
     <div class="custom-modal" id="msgModal">
       <div class="modal-overlay" id="closeMsgModalOverlay"></div>
-      <div class="parchment">
+      <div class="parchment stationery-modal">
+        <img src="./resources/stickers/tape-1.webp" alt="" class="stationery-tape" />
         <button class="close-modal" id="closeMsgModal">&times;</button>
         <div class="parchment-content">
           <h2>For {{^NAME}}...</h2>
           <div class="parchment-text">{{^HBD_MSG}}</div>
         </div>
+        <img src="./resources/stickers/sticker-5.webp" alt="" class="stationery-sticker" />
       </div>
     </div>
 
