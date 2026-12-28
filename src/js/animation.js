@@ -138,7 +138,7 @@ const startTypedMotivation = () => {
   typedDone = true;
 
   const text =
-    "Enjoy your life right now, Kishu. Laugh louder, take the random photos, enjoy the late-night talks, and do not rush growing up. You are allowed to have fun, rest when you are tired, and still chase every big dream you have. Chapter 15 is for living, not stressing.";
+    "Enjoy your life right now, Kishu. Laugh louder, take the random photos, enjoy the late-night talks, and do not rush growing uppp. You are allowed to have fun, rest when you are tired, and still chase every big dream you have. Chapter 15 is for living, not stressing.";
 
   target.textContent = "";
   let i = 0;
@@ -182,11 +182,11 @@ const setupAllScenes = () => {
   const mascot = document.getElementById("mascotBuddy");
   const mascotBubble = document.getElementById("mascotBubble");
   const mascotLines = [
-    "happy 15th!! ✨",
+    "happy 15thhh!! ✨",
     "main character energy 😎",
-    "enjoy today!! 🎀",
+    "enjoy todayyyy!! 🎀",
     "zero stress today 🌿",
-    "chapter 15 slay 🦋"
+    "chapter 15 slayyyy 🦋"
   ];
   let mIdx = 0;
   if (mascot && mascotBubble) {

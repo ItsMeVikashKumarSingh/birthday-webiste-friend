@@ -5,21 +5,21 @@ export const startLoveLetter = () => {
   const lettersContainer = document.getElementById("lettersContainer");
 
   const messages = [
-    "Happy 15th Birthday, Kishu! First rule for this year: enjoy your life a little more every single day.",
+    "Happy 15th Birthdayyyy, Kishu! First rule for this year: enjoy your life a little more every single day.",
     "Take the messy photos, say yes to fun plans, and laugh at things that are not even that funny.",
     "Do not spend your best teenage years worrying about things that will not even matter next month.",
     "You are allowed to take breaks, protect your peace, and still go after everything you want.",
     "Surround yourself with people who make you feel like yourself, and never shrink your spark for anyone.",
     "Thank you for every memory, every random laugh, and every moment we have shared so far.",
-    "Go live Chapter 15 to the fullest: stay curious, stay kind to yourself, and enjoy every bit of the ride."
+    "Go live Chapter 15 to the fullesttt: stay curious, stay kind to yourself, and enjoy every bit of the ride."
   ];
 
   const jarWishes = [
-    "Laughing until your stomach hurts 😂",
+    "Laughing until your stomach hurtsss 😂",
     "Zero stress, maximum peace 🌿",
     "Spontaneous fun plans that actually happen ✨",
     "Main-character energy all year 😎",
-    "Core memories worth keeping forever 📸",
+    "Core memories worth keeping foreverrrr 📸",
     "Good food, good music, good mood 🎶",
     "Unshakeable confidence in yourself 💪"
   ];

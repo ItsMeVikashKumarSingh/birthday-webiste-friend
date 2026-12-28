@@ -218,7 +218,7 @@ export const initCakeScene = (celebrateFn) => {
     playSparkleChime();
     if (celebrateFn) celebrateFn();
     if (subtitle) {
-      subtitle.textContent = "Cake cut! Happy Birthday, Kishu ✨🎉";
+      subtitle.textContent = "Cake cut! Happy 15th Birthdayyyy, Kishu ✨🎉";
     }
     if (nextBtn) nextBtn.style.display = "inline-block";
   };
