@@ -118,6 +118,9 @@ const setSceneMeta = (num, isGrid = false) => {
 
 const showFrame = (hideEl, showEl, sceneNum, isGrid = false, onShown = null) => {
   if (hideEl) {
+    hideEl.querySelectorAll("video").forEach((v) => {
+      if (!v.paused) v.pause();
+    });
     hideEl.classList.remove("appear");
     hideEl.classList.add("fade-out");
     setTimeout(() => {
