@@ -14,6 +14,7 @@ const warmCacheUrl = (url) =>
 export const startBackgroundPreload = async () => {
   // 1. Priority assets needed right after pulling the cord (cake, card, NASA Earth)
   const priorityImages = [
+    new URL("../resources/img/background.png", import.meta.url).href,
     new URL("../resources/img/matchbox.png", import.meta.url).href,
     new URL("../pic.jpeg", import.meta.url).href,
     new URL("../pic2.jpeg", import.meta.url).href,

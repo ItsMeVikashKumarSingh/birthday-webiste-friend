@@ -1,17 +1,12 @@
-// Cute Gen-Z Cotton-Candy Lavender & Rose Twilight Backdrop
+// Custom Background Image (local/background.png) with subtle readability overlay
 .content {
-  background-color: #3b2d66 !important;
+  background-color: #141852 !important;
   background-image:
-    radial-gradient(2px 2px at 12% 18%, rgba(255, 255, 255, 0.85), transparent),
-    radial-gradient(2px 2px at 28% 42%, rgba(254, 240, 138, 0.85), transparent),
-    radial-gradient(2px 2px at 45% 15%, rgba(255, 255, 255, 0.8), transparent),
-    radial-gradient(2px 2px at 67% 32%, rgba(251, 207, 232, 0.9), transparent),
-    radial-gradient(2px 2px at 84% 22%, rgba(255, 255, 255, 0.85), transparent),
-    radial-gradient(2px 2px at 92% 58%, rgba(254, 240, 138, 0.8), transparent),
-    radial-gradient(ellipse 80% 55% at 15% 15%, rgba(167, 139, 250, 0.55), transparent 60%),
-    radial-gradient(ellipse 75% 55% at 85% 25%, rgba(244, 114, 182, 0.5), transparent 60%),
-    radial-gradient(ellipse 85% 60% at 50% 90%, rgba(253, 186, 116, 0.35), transparent 65%),
-    linear-gradient(165deg, #4338ca 0%, #7e22ce 45%, #db2777 100%) !important;
+    linear-gradient(rgba(12, 15, 36, 0.38), rgba(12, 15, 36, 0.48)),
+    url("../resources/img/background.png") !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
   transition: background 0.6s ease;
 }
 
@@ -1579,17 +1574,16 @@ body.grid-theme .next-btn {
   100% { transform: translateY(-95vh) rotate(24deg); opacity: 0; }
 }
 
-// Cute Gen-Z Cotton-Candy & Sunset Pastel for Puzzle & Finale
-.puzzle-section {
-  background: radial-gradient(circle at 20% 20%, rgba(253, 224, 71, 0.25), transparent 45%),
-    radial-gradient(circle at 80% 80%, rgba(244, 114, 182, 0.45), transparent 50%),
-    linear-gradient(155deg, #6366f1 0%, #a855f7 50%, #ec4899 100%) !important;
-}
-
+// Custom Background Image for Puzzle & Finale
+.puzzle-section,
 .love-letter-section {
-  background: radial-gradient(circle at 20% 20%, rgba(254, 240, 138, 0.35), transparent 45%),
-    radial-gradient(circle at 85% 80%, rgba(196, 181, 253, 0.45), transparent 50%),
-    linear-gradient(135deg, #f472b6 0%, #fb7185 50%, #f59e0b 100%) !important;
+  background-color: #141852 !important;
+  background-image:
+    linear-gradient(rgba(12, 15, 36, 0.38), rgba(12, 15, 36, 0.48)),
+    url("../resources/img/background.png") !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
 }
 
 // Photo Lightbox
