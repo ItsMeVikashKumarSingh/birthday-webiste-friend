@@ -109,8 +109,8 @@ const setSceneMeta = (num, isGrid = false) => {
   if (progressFill) {
     progressFill.style.width = `${Math.min(100, Math.max(0, (num / 8) * 100))}%`;
   }
-  document.body.classList.remove("bg-scene-1", "bg-scene-3", "bg-scene-4", "bg-scene-5", "bg-scene-7");
-  if (!isGrid && [1, 3, 4, 5, 7].includes(num)) {
+  document.body.classList.remove("bg-scene-1", "bg-scene-3", "bg-scene-4", "bg-scene-5", "bg-scene-6", "bg-scene-7");
+  if (!isGrid && [1, 3, 4, 5, 6, 7].includes(num)) {
     document.body.classList.add(`bg-scene-${num}`);
   }
   document.body.classList.toggle("grid-theme", isGrid);
