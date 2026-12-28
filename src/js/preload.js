@@ -21,19 +21,20 @@ export const startBackgroundPreload = async () => {
 
   await Promise.all(priorityImages.map(preloadImage));
 
-  // 2. Preload all 14 photos into browser cache
-  const photos = (MEMORIES.photos || []).map((p) => p.src);
-  for (let i = 0; i < photos.length; i += 4) {
-    await Promise.all(photos.slice(i, i + 4).map(preloadImage));
-  }
-
-  // 3. Warm-cache videos in background (her spotlight video first, then 3 memory videos)
+  // 2. Start preloading videos AND photos in parallel so videos are ready fast!
   const videos = [
     ...(MEMORIES.herVideos || []).map((v) => v.src),
     ...(MEMORIES.memoryVideos || []).map((v) => v.src),
   ];
 
-  for (const vUrl of videos) {
-    await warmCacheUrl(vUrl);
-  }
+  const videoPromise = Promise.all(videos.map(warmCacheUrl));
+
+  const photos = (MEMORIES.photos || []).map((p) => p.src);
+  const photoPromise = (async () => {
+    for (let i = 0; i < photos.length; i += 4) {
+      await Promise.all(photos.slice(i, i + 4).map(preloadImage));
+    }
+  })();
+
+  await Promise.all([videoPromise, photoPromise]);
 };
