@@ -238,57 +238,14 @@
   background-image: url("../resources/img/bulb.svg");
 }
 
-.gift {
-  background-image: url("../resources/img/gift.svg");
-}
-
-.door-in,
-.door-out {
-  background-image: url("../resources/img/door.svg");
-}
-
 //ROOMS
 
-.darkroom,
-.flash,
-.giftroom,
-.empty-room,
-.hallway {
+.darkroom {
   text-align: center;
   position: absolute;
   height: 100vh;
   width: 100vw;
-}
-
-.darkroom {
   background-color: #000;
-}
-
-// .flash removed
-
-.giftroom,
-.empty-room {
-  background-color: #141852;
-}
-
-.hallway {
-  background-image: radial-gradient(transparent, #000),
-    url(../resources/img/Hallway.svg);
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: cover;
-
-  overflow: hidden;
-}
-
-.empty-room,
-.giftroom,
-.content {
-  background-image: radial-gradient(transparent, rgba(0, 0, 0, 0.65)),
-    url(../resources/img/bedroom.svg);
-  background-position: 70%;
-  background-repeat: no-repeat;
-  background-size: cover;
 }
 
 // TEXT CONTAINERS
