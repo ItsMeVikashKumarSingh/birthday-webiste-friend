@@ -37,7 +37,7 @@ export const initCakeScene = (celebrateFn) => {
       if (wishWrap) wishWrap.style.display = "block";
       if (blowBtn) blowBtn.style.display = "inline-block";
       if (subtitle) {
-        subtitle.textContent = "15 candles are lit! Make a wish & blow them out 💨";
+        subtitle.textContent = "All 6 candles are lit! Make a wish & blow them out 💨";
       }
       candles.forEach((c) => c.classList.remove("unlit-hint"));
     }
@@ -90,7 +90,7 @@ export const initCakeScene = (celebrateFn) => {
       if (!c.classList.contains("lit")) c.classList.add("unlit-hint");
     });
     if (subtitle) {
-      subtitle.textContent = "Hold the lit match over 1 and 5 to light them!";
+      subtitle.textContent = "Hold the lit match over each candle to light it!";
     }
   };
 

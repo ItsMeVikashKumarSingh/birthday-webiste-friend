@@ -289,11 +289,12 @@
   animation: layerDrop 0.5s ease forwards 0.95s;
 }
 
-// Number "1" and "5" Candles for 15th Birthday!
+// Number "1" and "5" Candles + 4 Accent Candles for 15th Birthday!
 .cake-candles-row {
   display: flex;
   justify-content: center;
-  gap: 1.4rem;
+  align-items: flex-end;
+  gap: 0.35rem;
   width: 116px;
   margin-bottom: -4px;
   z-index: 6;
@@ -303,8 +304,8 @@
 
 .candle-unit {
   position: relative;
-  width: 30px;
-  height: 56px;
+  width: 24px;
+  height: 54px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -313,6 +314,31 @@
   background: none;
   border: none;
   padding: 0;
+
+  &--accent {
+    width: 14px;
+    height: 42px;
+
+    .candle-body {
+      width: 7px;
+      height: 24px;
+      border-radius: 3px;
+      background: repeating-linear-gradient(
+        -45deg,
+        #ffffff,
+        #ffffff 3px,
+        #f472b6 3px,
+        #f472b6 6px
+      );
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+    }
+
+    .candle-flame {
+      top: -10px;
+      width: 11px;
+      height: 16px;
+    }
+  }
 
   .candle-num {
     font-family: 'Outfit', sans-serif;
