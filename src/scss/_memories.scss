@@ -1223,6 +1223,80 @@ body.grid-theme .next-btn {
   100% { transform: translate(0, 0) rotate(360deg); }
 }
 
+// Mobile Phone Responsive Polish (<= 580px)
+@media (max-width: 580px) {
+  .scene-counter,
+  .music-toggle {
+    top: 0.8rem;
+    font-size: 1.05rem;
+    padding: 0.35rem 0.85rem;
+  }
+
+  .scene-counter { left: 0.8rem; }
+  .music-toggle { right: 0.8rem; }
+
+  .sound-hint {
+    top: 0.9rem;
+    right: 0.9rem;
+    font-size: 0.95rem;
+  }
+
+  .darkroom-script {
+    left: 6%;
+    right: 30%;
+    top: 28%;
+
+    .script-slug { font-size: 1.15rem; }
+    .script-line { font-size: 1.85rem; }
+    .script-sub { font-size: 1.3rem; }
+  }
+
+  .darkroom-cord-wrap {
+    right: 8% !important;
+    .cord-line { height: 140px !important; }
+    .cord-tag { font-size: 1.15rem !important; padding: 0.35rem 0.75rem !important; }
+  }
+
+  .frame-cake {
+    padding-top: 4.5rem !important;
+    .cake-title { font-size: 2.2rem; }
+    .cake-stage { transform: scale(0.9); margin: 0 auto; }
+    .matchbox-wrap { left: 0; }
+  }
+
+  .frame-card {
+    padding-top: 4.2rem !important;
+    .munna-h1 { font-size: 3.3rem; }
+    .munna-hat { width: 48px; top: -20px; right: -8px; }
+    .munna-avatar-ring { width: 165px; height: 165px; }
+    .munna-smiley { width: 40px; left: 4px; }
+    .munna-balloon { width: 44px; right: 2px; }
+  }
+
+  .frame-memories {
+    padding-top: 4.5rem !important;
+  }
+
+  .proj-screen.is-portrait {
+    max-width: 235px;
+    height: 315px;
+  }
+
+  .coverflow-stage {
+    height: 270px;
+  }
+
+  .coverflow-card {
+    width: 195px;
+    padding: 0.7rem 0.7rem 1rem;
+
+    video { height: 205px; }
+
+    &.is-left { transform: translateX(-88px) scale(0.8) rotateY(14deg); }
+    &.is-right { transform: translateX(88px) scale(0.8) rotateY(-14deg); }
+  }
+}
+
 // Photo Lightbox
 .lightbox-img {
   width: 100%;
