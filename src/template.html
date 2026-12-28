@@ -40,6 +40,7 @@
       <source src="./resources/sfx/switch.mp3" type="audio/mpeg" />
     </audio>
 
+    <div class="top-progress" aria-hidden="true"><div class="top-progress-fill" id="topProgressFill"></div></div>
     <div class="scene-counter" id="sceneCounter">SCENE 0 OF 8</div>
     <div class="sound-hint" id="soundHint">(SOUND ON, IF YOU CAN)</div>
     <button class="music-toggle" id="musicToggle" title="Toggle Music">🔊 Music On</button>
@@ -167,6 +168,10 @@
           </div>
         </div>
 
+        <div class="wish-input-wrap" id="wishInputWrap" style="display:none;">
+          <input type="text" id="secretWishInput" maxlength="80" placeholder="Type a secret wish before you blow... ✨" autocomplete="off" />
+        </div>
+
         <div class="cake-actions">
           <button class="cake-btn cake-btn--light-all" id="lightAllCandlesBtn" type="button">Light All Candles ✨</button>
           <button class="cake-btn cake-btn--blow" id="blowOutCandlesBtn" type="button">Make a Wish &amp; Blow Candles 💨</button>
@@ -292,6 +297,10 @@
           <h2>{{^WISHES_TITLE}}</h2>
           <div class="wishes-text">{{^WISHES}}</div>
           <div class="typed-motivation" id="typedMotivation"></div>
+          <div class="fortune-box">
+            <button class="fortune-btn" id="fortuneBtn" type="button">🔮 Tap for a Chapter 15 Prediction</button>
+            <p class="fortune-text" id="fortuneText"></p>
+          </div>
         </div>
         <div class="nav-row">
           <button class="back-btn" id="backToMemories">← Back</button>

@@ -104,6 +104,10 @@ const setSceneMeta = (num, isGrid = false) => {
     counter.style.display = "block";
     counter.textContent = `SCENE ${num} OF 8`;
   }
+  const progressFill = document.getElementById("topProgressFill");
+  if (progressFill) {
+    progressFill.style.width = `${Math.min(100, Math.max(0, (num / 8) * 100))}%`;
+  }
   document.body.classList.toggle("grid-theme", isGrid);
 };
 
@@ -116,6 +120,7 @@ const showFrame = (hideEl, showEl, sceneNum, isGrid = false, onShown = null) => 
       hideEl.classList.remove("fade-out");
       setSceneMeta(sceneNum, isGrid);
       if (showEl) {
+        showEl.scrollTop = 0;
         showEl.style.display = "flex";
         showEl.style.opacity = "1";
         showEl.classList.add("appear");
@@ -226,6 +231,43 @@ const setupAllScenes = () => {
 
   setupModal("openMsgModal", "msgModal", ["closeMsgModal", "closeMsgModalOverlay"]);
   setupModal("openNasaModal", "nasaModal", ["closeNasaModal", "closeNasaModalOverlay"]);
+
+  // Chapter 15 Fortune Mini-Deck
+  const fortuneBtn = document.getElementById("fortuneBtn");
+  const fortuneText = document.getElementById("fortuneText");
+  const predictions = [
+    "Plot twist: everything you worried about this year works out.",
+    "You are about to outgrow every doubt you ever had.",
+    "A random Tuesday in Chapter 15 will become your favorite memory.",
+    "Your quiet consistency is about to pay off big time.",
+    "15 is the year you realize how unstoppable you actually are."
+  ];
+  let fIdx = 0;
+  if (fortuneBtn && fortuneText) {
+    fortuneBtn.onclick = () => {
+      fortuneText.textContent = predictions[fIdx % predictions.length];
+      fortuneText.classList.remove("pop");
+      void fortuneText.offsetWidth;
+      fortuneText.classList.add("pop");
+      fIdx++;
+    };
+  }
+
+  // Touch-Sparkle Burst Anywhere
+  document.addEventListener("pointerdown", (e) => {
+    if (!document.body.classList.contains("lights-on")) return;
+    if (e.target.closest("button, video, input, a")) return;
+    const emojis = ["✨", "⭐", "🌟"];
+    for (let i = 0; i < 3; i++) {
+      const sp = document.createElement("span");
+      sp.className = "tap-sparkle";
+      sp.textContent = emojis[i % emojis.length];
+      sp.style.left = `${e.clientX + (Math.random() - 0.5) * 26}px`;
+      sp.style.top = `${e.clientY + (Math.random() - 0.5) * 20}px`;
+      document.body.appendChild(sp);
+      setTimeout(() => sp.remove(), 650);
+    }
+  });
 };
 
 export const animate = function () {

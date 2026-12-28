@@ -31,6 +31,8 @@ export const initCakeScene = (celebrateFn) => {
       floatingMatch.classList.remove("active");
       matchboxBtn.classList.remove("lit");
       if (lightAllBtn) lightAllBtn.style.display = "none";
+      const wishWrap = document.getElementById("wishInputWrap");
+      if (wishWrap) wishWrap.style.display = "block";
       if (blowBtn) blowBtn.style.display = "inline-block";
       if (subtitle) {
         subtitle.textContent = "15 candles are lit! Make a wish & blow them out 💨";
@@ -123,7 +125,19 @@ export const initCakeScene = (celebrateFn) => {
       if (micStream) micStream.getTracks().forEach((t) => t.stop());
 
       candles.forEach((c) => c.classList.add("blowing"));
+      const wishWrap = document.getElementById("wishInputWrap");
+      const wishInput = document.getElementById("secretWishInput");
+      if (wishWrap && wishInput && wishInput.value.trim()) {
+        wishWrap.classList.add("wish-dissolve");
+      } else if (wishWrap) {
+        wishWrap.style.display = "none";
+      }
       setTimeout(() => {
+        if (wishWrap) {
+          wishWrap.style.display = "none";
+          wishWrap.classList.remove("wish-dissolve");
+        }
+        if (wishInput) wishInput.value = "";
         candles.forEach((c) => c.classList.remove("lit", "blowing"));
         blowBtn.style.display = "none";
         playSparkleChime();

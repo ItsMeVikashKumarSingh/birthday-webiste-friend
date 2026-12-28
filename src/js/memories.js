@@ -58,7 +58,7 @@ const createVideoCard = (vid, idx, musicAudio, isMusicManuallyMuted, isSpotlight
   card.appendChild(tape);
 
   const videoEl = document.createElement("video");
-  videoEl.src = vid.src;
+  videoEl.src = `${vid.src}#t=0.5`;
   videoEl.controls = true;
   videoEl.playsInline = true;
   videoEl.preload = "metadata";
@@ -180,6 +180,19 @@ export const initPhotosGallery = () => {
     }
   });
 
+  // Keyboard arrow navigation on Wall Projector
+  window.addEventListener("keydown", (e) => {
+    const photosFrame = document.querySelector(".frame-photos");
+    if (!photosFrame || photosFrame.style.display === "none") return;
+    if (e.key === "ArrowRight") {
+      slideIdx = (slideIdx + 1) % totalSlides;
+      renderProjSlide();
+    } else if (e.key === "ArrowLeft") {
+      slideIdx = (slideIdx - 1 + totalSlides) % totalSlides;
+      renderProjSlide();
+    }
+  });
+
   // 2. Scrapbook Grid View (Munna-Scriptz inspo)
   const photoGrid = document.createElement("div");
   photoGrid.className = "scrapbook-grid";
@@ -280,7 +293,7 @@ export const initMemoryVideosGallery = (musicAudio, isMusicManuallyMuted) => {
     card.className = "coverflow-card";
 
     const videoEl = document.createElement("video");
-    videoEl.src = vid.src;
+    videoEl.src = `${vid.src}#t=0.5`;
     videoEl.controls = true;
     videoEl.playsInline = true;
     videoEl.preload = "metadata";
@@ -348,6 +361,19 @@ export const initMemoryVideosGallery = (musicAudio, isMusicManuallyMuted) => {
     const dx = e.changedTouches[0].clientX - cfTouchX;
     if (Math.abs(dx) > 40) {
       current = dx < 0 ? (current + 1) % cards.length : (current - 1 + cards.length) % cards.length;
+      updatePositions();
+    }
+  });
+
+  // Keyboard arrow navigation on 3D Coverflow
+  window.addEventListener("keydown", (e) => {
+    const videosFrame = document.querySelector(".frame-videos");
+    if (!videosFrame || videosFrame.style.display === "none") return;
+    if (e.key === "ArrowRight") {
+      current = (current + 1) % cards.length;
+      updatePositions();
+    } else if (e.key === "ArrowLeft") {
+      current = (current - 1 + cards.length) % cards.length;
       updatePositions();
     }
   });
