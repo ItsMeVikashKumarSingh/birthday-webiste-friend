@@ -5,22 +5,23 @@ export const startLoveLetter = () => {
   const lettersContainer = document.getElementById("lettersContainer");
 
   const messages = [
-    "Happy 15th Birthday, Kishu! Here is to a year that surprises you in the best ways.",
-    "You have a quiet strength that handles more than most people ever notice.",
-    "Whatever life you have imagined for yourself, you imagined it because you are capable of building it.",
-    "Never shrink your dreams to fit anyone else's comfort. Keep aiming high, Kishu.",
-    "Thank you for all the memories, laughs, and moments we have shared along the way.",
-    "May Chapter 15 bring you peace of mind, real growth, and reasons to smile every day."
+    "Happy 15th Birthday, Kishu! First rule for this year: enjoy your life a little more every single day.",
+    "Take the messy photos, say yes to fun plans, and laugh at things that are not even that funny.",
+    "Do not spend your best teenage years worrying about things that will not even matter next month.",
+    "You are allowed to take breaks, protect your peace, and still go after everything you want.",
+    "Surround yourself with people who make you feel like yourself, and never shrink your spark for anyone.",
+    "Thank you for every memory, every random laugh, and every moment we have shared so far.",
+    "Go live Chapter 15 to the fullest: stay curious, stay kind to yourself, and enjoy every bit of the ride."
   ];
 
   const jarWishes = [
-    "A year of fearless decisions ✨",
+    "Laughing until your stomach hurts 😂",
     "Zero stress, maximum peace 🌿",
-    "Every goal on your list checked off ✅",
+    "Spontaneous fun plans that actually happen ✨",
     "Main-character energy all year 😎",
-    "Moments worth remembering forever 📸",
-    "Unshakeable confidence in yourself 💪",
-    "Laughs that make your cheeks hurt 😂"
+    "Core memories worth keeping forever 📸",
+    "Good food, good music, good mood 🎶",
+    "Unshakeable confidence in yourself 💪"
   ];
 
   let currentMsgIndex = 0;

@@ -138,7 +138,7 @@ const startTypedMotivation = () => {
   typedDone = true;
 
   const text =
-    "You are stronger than you realize, Kishu. Every step you've taken, even on the hard days, has been building toward the life you imagine. You imagined that life because you can live it. Keep going, keep trusting yourself, and watch everything fall into place.";
+    "Enjoy your life right now, Kishu. Laugh louder, take the random photos, enjoy the late-night talks, and do not rush growing up. You are allowed to have fun, rest when you are tired, and still chase every big dream you have. Chapter 15 is for living, not stressing.";
 
   target.textContent = "";
   let i = 0;
