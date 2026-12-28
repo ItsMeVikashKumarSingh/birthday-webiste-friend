@@ -12,16 +12,31 @@ const warmCacheUrl = (url) =>
   fetch(url, { cache: "force-cache" }).catch(() => {});
 
 export const startBackgroundPreload = async () => {
+  const isDesktop = window.innerWidth >= 769;
+
   // 1. Priority assets needed right after pulling the cord (cake, bg-1, card, NASA Earth)
   const priorityImages = [
-    new URL("../resources/backgrounds/bg-1.webp", import.meta.url).href,
+    isDesktop
+      ? new URL("../resources/backgrounds/bg-1-desktop.webp", import.meta.url).href
+      : new URL("../resources/backgrounds/bg-1.webp", import.meta.url).href,
     new URL("../resources/img/matchbox.png", import.meta.url).href,
     new URL("../pic.jpeg", import.meta.url).href,
     new URL("../pic2.jpeg", import.meta.url).href,
-    new URL("../resources/backgrounds/bg-2.webp", import.meta.url).href,
-    new URL("../resources/backgrounds/bg-3.webp", import.meta.url).href,
-    new URL("../resources/backgrounds/bg-4.webp", import.meta.url).href,
-    new URL("../resources/backgrounds/bg-5.webp", import.meta.url).href,
+    isDesktop
+      ? new URL("../resources/backgrounds/bg-2-desktop.webp", import.meta.url).href
+      : new URL("../resources/backgrounds/bg-2.webp", import.meta.url).href,
+    isDesktop
+      ? new URL("../resources/backgrounds/bg-3-desktop.webp", import.meta.url).href
+      : new URL("../resources/backgrounds/bg-3.webp", import.meta.url).href,
+    isDesktop
+      ? new URL("../resources/backgrounds/bg-4-desktop.webp", import.meta.url).href
+      : new URL("../resources/backgrounds/bg-4.webp", import.meta.url).href,
+    isDesktop
+      ? new URL("../resources/backgrounds/bg-5-desktop.webp", import.meta.url).href
+      : new URL("../resources/backgrounds/bg-5.webp", import.meta.url).href,
+    isDesktop
+      ? new URL("../resources/backgrounds/bg-6-desktop.webp", import.meta.url).href
+      : new URL("../resources/backgrounds/bg-6.webp", import.meta.url).href,
   ];
 
   await Promise.all(priorityImages.map(preloadImage));

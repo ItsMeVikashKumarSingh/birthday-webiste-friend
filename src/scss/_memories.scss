@@ -15,35 +15,50 @@
   transition: background 0.6s ease;
 }
 
-// Per-scene compressed WebP backgrounds (Scene 2 stays grid-paper!)
+// Per-scene compressed WebP backgrounds (Portrait on mobile, 90deg rotated Landscape on desktop; Scene 2 stays grid-paper!)
 body.bg-scene-1 .content {
   background-image: linear-gradient(rgba(12, 15, 36, 0.35), rgba(12, 15, 36, 0.45)), url("../resources/backgrounds/bg-1.webp") !important;
   background-size: cover !important;
   background-position: center !important;
+  @media (min-width: 769px) {
+    background-image: linear-gradient(rgba(12, 15, 36, 0.35), rgba(12, 15, 36, 0.45)), url("../resources/backgrounds/bg-1-desktop.webp") !important;
+  }
 }
 
 body.bg-scene-3 .content {
   background-image: linear-gradient(rgba(12, 15, 36, 0.38), rgba(12, 15, 36, 0.48)), url("../resources/backgrounds/bg-2.webp") !important;
   background-size: cover !important;
   background-position: center !important;
+  @media (min-width: 769px) {
+    background-image: linear-gradient(rgba(12, 15, 36, 0.38), rgba(12, 15, 36, 0.48)), url("../resources/backgrounds/bg-2-desktop.webp") !important;
+  }
 }
 
 body.bg-scene-4 .content {
   background-image: linear-gradient(rgba(12, 15, 36, 0.35), rgba(12, 15, 36, 0.45)), url("../resources/backgrounds/bg-3.webp") !important;
   background-size: cover !important;
   background-position: center !important;
+  @media (min-width: 769px) {
+    background-image: linear-gradient(rgba(12, 15, 36, 0.35), rgba(12, 15, 36, 0.45)), url("../resources/backgrounds/bg-3-desktop.webp") !important;
+  }
 }
 
 body.bg-scene-5 .content {
   background-image: linear-gradient(rgba(12, 15, 36, 0.38), rgba(12, 15, 36, 0.48)), url("../resources/backgrounds/bg-4.webp") !important;
   background-size: cover !important;
   background-position: center !important;
+  @media (min-width: 769px) {
+    background-image: linear-gradient(rgba(12, 15, 36, 0.38), rgba(12, 15, 36, 0.48)), url("../resources/backgrounds/bg-4-desktop.webp") !important;
+  }
 }
 
 body.bg-scene-7 .content {
   background-image: linear-gradient(rgba(12, 15, 36, 0.35), rgba(12, 15, 36, 0.45)), url("../resources/backgrounds/bg-5.webp") !important;
   background-size: cover !important;
   background-position: center !important;
+  @media (min-width: 769px) {
+    background-image: linear-gradient(rgba(12, 15, 36, 0.35), rgba(12, 15, 36, 0.45)), url("../resources/backgrounds/bg-5-desktop.webp") !important;
+  }
 }
 
 // Munna-Scriptz Light Blush Grid-Paper + Pastel Watercolor Glow (Scene 2)
@@ -1610,14 +1625,20 @@ body.grid-theme .next-btn {
   100% { transform: translateY(-95vh) rotate(24deg); opacity: 0; }
 }
 
-// Compressed WebP background for Puzzle & Finale
+// Compressed WebP background (bg-6) for Puzzle & Finale
 .puzzle-section,
 .love-letter-section {
   background-image:
     linear-gradient(rgba(12, 15, 36, 0.35), rgba(12, 15, 36, 0.45)),
-    url("../resources/backgrounds/bg-5.webp") !important;
+    url("../resources/backgrounds/bg-6.webp") !important;
   background-size: cover !important;
   background-position: center !important;
+
+  @media (min-width: 769px) {
+    background-image:
+      linear-gradient(rgba(12, 15, 36, 0.35), rgba(12, 15, 36, 0.45)),
+      url("../resources/backgrounds/bg-6-desktop.webp") !important;
+  }
 }
 
 // Photo Lightbox
