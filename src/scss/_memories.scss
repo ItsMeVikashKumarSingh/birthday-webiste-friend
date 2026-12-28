@@ -1642,9 +1642,8 @@ body.bg-scene-6 .content {
   100% { transform: translateY(-95vh) rotate(24deg); opacity: 0; }
 }
 
-// Compressed WebP background (bg-6) for Puzzle & Finale
-.puzzle-section,
-.love-letter-section {
+// Compressed WebP background (bg-6 for Puzzle, bg-7 for Finale)
+.puzzle-section {
   background-image:
     linear-gradient(rgba(12, 15, 36, 0.35), rgba(12, 15, 36, 0.45)),
     url("../resources/backgrounds/bg-6.webp") !important;
@@ -1655,6 +1654,20 @@ body.bg-scene-6 .content {
     background-image:
       linear-gradient(rgba(12, 15, 36, 0.35), rgba(12, 15, 36, 0.45)),
       url("../resources/backgrounds/bg-6-desktop.webp") !important;
+  }
+}
+
+.love-letter-section {
+  background-image:
+    linear-gradient(rgba(12, 15, 36, 0.32), rgba(12, 15, 36, 0.42)),
+    url("../resources/backgrounds/bg-7.webp") !important;
+  background-size: cover !important;
+  background-position: center !important;
+
+  @media (min-width: 769px) {
+    background-image:
+      linear-gradient(rgba(12, 15, 36, 0.32), rgba(12, 15, 36, 0.42)),
+      url("../resources/backgrounds/bg-7-desktop.webp") !important;
   }
 }
 

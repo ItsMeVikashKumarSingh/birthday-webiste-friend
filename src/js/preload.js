@@ -37,6 +37,9 @@ export const startBackgroundPreload = async () => {
     isDesktop
       ? new URL("../resources/backgrounds/bg-6-desktop.webp", import.meta.url).href
       : new URL("../resources/backgrounds/bg-6.webp", import.meta.url).href,
+    isDesktop
+      ? new URL("../resources/backgrounds/bg-7-desktop.webp", import.meta.url).href
+      : new URL("../resources/backgrounds/bg-7.webp", import.meta.url).href,
   ];
 
   await Promise.all(priorityImages.map(preloadImage));
