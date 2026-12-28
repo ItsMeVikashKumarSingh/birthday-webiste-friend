@@ -61,7 +61,7 @@ const createVideoCard = (vid, idx, musicAudio, isMusicManuallyMuted, isSpotlight
   videoEl.src = `${vid.src}#t=0.5`;
   videoEl.controls = true;
   videoEl.playsInline = true;
-  videoEl.preload = "metadata";
+  videoEl.preload = "auto";
   videoEl.muted = false; // Keep original sound ON
 
   attachVideoAudioSync(videoEl, musicAudio, isMusicManuallyMuted);
@@ -213,7 +213,6 @@ export const initPhotosGallery = () => {
     imgEl.src = photo.src;
     imgEl.alt = "Kishu snapshot";
     imgEl.className = "polaroid-photo";
-    imgEl.loading = "lazy";
     card.appendChild(imgEl);
 
     const sticker = document.createElement("img");
@@ -296,7 +295,7 @@ export const initMemoryVideosGallery = (musicAudio, isMusicManuallyMuted) => {
     videoEl.src = `${vid.src}#t=0.5`;
     videoEl.controls = true;
     videoEl.playsInline = true;
-    videoEl.preload = "metadata";
+    videoEl.preload = "auto";
     videoEl.muted = false; // Original sound ON
 
     attachVideoAudioSync(videoEl, musicAudio, isMusicManuallyMuted);

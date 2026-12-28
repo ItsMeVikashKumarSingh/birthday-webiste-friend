@@ -2,6 +2,7 @@
 import { initPhotosGallery, initHerVideoGallery, initMemoryVideosGallery } from "./memories.js";
 import { initCakeScene } from "./cakeScene.js";
 import { playSparkleChime } from "./sfx.js";
+import { startBackgroundPreload } from "./preload.js";
 
 const darkroom = document.querySelector(".darkroom"),
   blackText = document.querySelectorAll(".bb-text");
@@ -271,6 +272,9 @@ const setupAllScenes = () => {
 };
 
 export const animate = function () {
+  // Start preloading Earth image, matchbox, photos, and videos in background immediately
+  startBackgroundPreload();
+
   const timeEl = document.getElementById("darkRoomTime");
   if (timeEl) {
     timeEl.textContent = new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
