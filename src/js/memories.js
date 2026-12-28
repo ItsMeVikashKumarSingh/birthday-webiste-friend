@@ -114,6 +114,7 @@ export const initPhotosGallery = () => {
     if (!screen) return;
 
     if (slideIdx === 0) {
+      screen.classList.remove("is-portrait");
       screen.innerHTML = `
         <div class="proj-starring">
           <span class="starring-label">STARRING</span>
@@ -125,6 +126,7 @@ export const initPhotosGallery = () => {
       if (nextTape) nextTape.textContent = "Next photo";
     } else {
       const p = photos[slideIdx - 1];
+      screen.classList.add("is-portrait");
       screen.innerHTML = `<img src="${p.src}" alt="Projected memory" />`;
       if (counter) counter.textContent = `${slideIdx} / ${photos.length}`;
       if (nextTape) nextTape.textContent = slideIdx === photos.length ? "Back to start" : "Next photo";
