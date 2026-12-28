@@ -12,11 +12,16 @@ const warmCacheUrl = (url) =>
   fetch(url, { cache: "force-cache" }).catch(() => {});
 
 export const startBackgroundPreload = async () => {
-  // 1. Priority assets needed right after pulling the cord (cake, card, NASA Earth)
+  // 1. Priority assets needed right after pulling the cord (cake, bg-1, card, NASA Earth)
   const priorityImages = [
+    new URL("../resources/backgrounds/bg-1.webp", import.meta.url).href,
     new URL("../resources/img/matchbox.png", import.meta.url).href,
     new URL("../pic.jpeg", import.meta.url).href,
     new URL("../pic2.jpeg", import.meta.url).href,
+    new URL("../resources/backgrounds/bg-2.webp", import.meta.url).href,
+    new URL("../resources/backgrounds/bg-3.webp", import.meta.url).href,
+    new URL("../resources/backgrounds/bg-4.webp", import.meta.url).href,
+    new URL("../resources/backgrounds/bg-5.webp", import.meta.url).href,
   ];
 
   await Promise.all(priorityImages.map(preloadImage));

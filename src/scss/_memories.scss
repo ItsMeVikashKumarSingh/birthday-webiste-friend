@@ -15,7 +15,38 @@
   transition: background 0.6s ease;
 }
 
-// Munna-Scriptz Light Blush Grid-Paper + Pastel Watercolor Glow
+// Per-scene compressed WebP backgrounds (Scene 2 stays grid-paper!)
+body.bg-scene-1 .content {
+  background-image: linear-gradient(rgba(12, 15, 36, 0.35), rgba(12, 15, 36, 0.45)), url("../resources/backgrounds/bg-1.webp") !important;
+  background-size: cover !important;
+  background-position: center !important;
+}
+
+body.bg-scene-3 .content {
+  background-image: linear-gradient(rgba(12, 15, 36, 0.38), rgba(12, 15, 36, 0.48)), url("../resources/backgrounds/bg-2.webp") !important;
+  background-size: cover !important;
+  background-position: center !important;
+}
+
+body.bg-scene-4 .content {
+  background-image: linear-gradient(rgba(12, 15, 36, 0.35), rgba(12, 15, 36, 0.45)), url("../resources/backgrounds/bg-3.webp") !important;
+  background-size: cover !important;
+  background-position: center !important;
+}
+
+body.bg-scene-5 .content {
+  background-image: linear-gradient(rgba(12, 15, 36, 0.38), rgba(12, 15, 36, 0.48)), url("../resources/backgrounds/bg-4.webp") !important;
+  background-size: cover !important;
+  background-position: center !important;
+}
+
+body.bg-scene-7 .content {
+  background-image: linear-gradient(rgba(12, 15, 36, 0.35), rgba(12, 15, 36, 0.45)), url("../resources/backgrounds/bg-5.webp") !important;
+  background-size: cover !important;
+  background-position: center !important;
+}
+
+// Munna-Scriptz Light Blush Grid-Paper + Pastel Watercolor Glow (Scene 2)
 body.grid-theme .content {
   background-color: #feecea !important;
   background-image:
@@ -1579,17 +1610,14 @@ body.grid-theme .next-btn {
   100% { transform: translateY(-95vh) rotate(24deg); opacity: 0; }
 }
 
-// Cute Gen-Z Cotton-Candy & Sunset Pastel for Puzzle & Finale
-.puzzle-section {
-  background: radial-gradient(circle at 20% 20%, rgba(253, 224, 71, 0.25), transparent 45%),
-    radial-gradient(circle at 80% 80%, rgba(244, 114, 182, 0.45), transparent 50%),
-    linear-gradient(155deg, #6366f1 0%, #a855f7 50%, #ec4899 100%) !important;
-}
-
+// Compressed WebP background for Puzzle & Finale
+.puzzle-section,
 .love-letter-section {
-  background: radial-gradient(circle at 20% 20%, rgba(254, 240, 138, 0.35), transparent 45%),
-    radial-gradient(circle at 85% 80%, rgba(196, 181, 253, 0.45), transparent 50%),
-    linear-gradient(135deg, #f472b6 0%, #fb7185 50%, #f59e0b 100%) !important;
+  background-image:
+    linear-gradient(rgba(12, 15, 36, 0.35), rgba(12, 15, 36, 0.45)),
+    url("../resources/backgrounds/bg-5.webp") !important;
+  background-size: cover !important;
+  background-position: center !important;
 }
 
 // Photo Lightbox
