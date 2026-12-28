@@ -30,6 +30,8 @@ export const initCakeScene = (celebrateFn) => {
       matchLit = false;
       floatingMatch.classList.remove("active");
       matchboxBtn.classList.remove("lit");
+      const matchboxWrap = document.querySelector(".matchbox-wrap");
+      if (matchboxWrap) matchboxWrap.style.display = "none";
       if (lightAllBtn) lightAllBtn.style.display = "none";
       const wishWrap = document.getElementById("wishInputWrap");
       if (wishWrap) wishWrap.style.display = "block";
