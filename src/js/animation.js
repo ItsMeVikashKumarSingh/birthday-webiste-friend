@@ -209,15 +209,7 @@ const setupAllScenes = () => {
   document.getElementById("nextFromCakeBtn").onclick = () => showFrame(cakeFrame, cardFrame, 2, true);
   document.getElementById("backToCake").onclick = () => showFrame(cardFrame, cakeFrame, 1, false);
 
-  document.getElementById("nextToNasa").onclick = () => {
-    showFrame(cardFrame, nasaFrame, 3, false, () => {
-      const pic2 = document.querySelector(".bd-pic-2");
-      if (pic2) {
-        pic2.style.display = "block";
-        pic2.classList.add("fade-in");
-      }
-    });
-  };
+  document.getElementById("nextToNasa").onclick = () => showFrame(cardFrame, nasaFrame, 3, false);
   document.getElementById("backToCard").onclick = () => showFrame(nasaFrame, cardFrame, 2, true);
 
   document.getElementById("nextToHerVideo").onclick = () => showFrame(nasaFrame, herVideoFrame, 4, false);
