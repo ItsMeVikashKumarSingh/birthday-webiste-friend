@@ -1,0 +1,1272 @@
+// Modern Gen-Z Room Backdrop (Shizu-ka midnight + warm tungsten glow)
+.content {
+  background: radial-gradient(circle at 50% 25%, rgba(251, 191, 36, 0.14) 0%, rgba(15, 23, 42, 0.92) 55%, #070b19 100%) !important;
+  transition: background 0.6s ease;
+}
+
+// Munna-Scriptz Light Blush Grid-Paper Theme (for Birthday Card)
+body.grid-theme .content {
+  background-color: #feecea !important;
+  background-image:
+    linear-gradient(0deg, transparent 24%, rgba(255, 255, 255, 0.9) 25%, rgba(255, 255, 255, 0.9) 26%, transparent 27%, transparent 74%, rgba(255, 255, 255, 0.9) 75%, rgba(255, 255, 255, 0.9) 76%, transparent 77%, transparent),
+    linear-gradient(90deg, transparent 24%, rgba(255, 255, 255, 0.9) 25%, rgba(255, 255, 255, 0.9) 26%, transparent 27%, transparent 74%, rgba(255, 255, 255, 0.9) 75%, rgba(255, 255, 255, 0.9) 76%, transparent 77%, transparent) !important;
+  background-size: 80px 80px !important;
+}
+
+body.grid-theme .string-bulbs,
+body.grid-theme .celebration-bg {
+  opacity: 0 !important;
+}
+
+body.grid-theme .scene-counter,
+body.grid-theme .music-toggle {
+  color: #333;
+  background: rgba(255, 255, 255, 0.78);
+  border-color: #333;
+}
+
+// Top-left Scene Counter (Shizu-ka inspo)
+.scene-counter {
+  position: fixed;
+  top: 1.2rem;
+  left: 1.4rem;
+  z-index: 200;
+  font-family: 'Courier New', monospace;
+  font-size: 1.2rem;
+  letter-spacing: 1.5px;
+  color: rgba(255, 247, 237, 0.85);
+  background: rgba(255, 255, 255, 0.08);
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  display: none;
+}
+
+// Munna-Scriptz Home Birthday Card Redesign + Staggered Entrance Animations
+@keyframes munnaPopIn {
+  0% { opacity: 0; transform: scale(0.6) translateY(16px); }
+  70% { opacity: 1; transform: scale(1.04) translateY(-2px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes munnaDropDown {
+  0% { opacity: 0; transform: translateY(-60px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes munnaHatDrop {
+  0% { opacity: 0; transform: translateY(-40px) rotate(0deg); }
+  100% { opacity: 1; transform: translateY(0) rotate(16deg); }
+}
+
+.frame-card.appear {
+  .munna-bunting {
+    animation: munnaDropDown 0.8s cubic-bezier(0.22, 1, 0.36, 1) both 0.1s;
+  }
+
+  .munna-h1 {
+    animation: munnaPopIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) both 0.25s;
+  }
+
+  .munna-hat {
+    animation: munnaHatDrop 0.65s cubic-bezier(0.22, 1, 0.36, 1) both 0.55s;
+  }
+
+  .era-receipt {
+    animation: munnaPopIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) both 0.5s;
+  }
+
+  .munna-pills-row {
+    animation: munnaPopIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) both 0.75s;
+  }
+
+  .munna-avatar-ring {
+    animation: munnaPopIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) both 0.4s;
+  }
+
+  .munna-name-tag {
+    animation: munnaPopIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) both 0.7s;
+  }
+}
+
+.munna-card-layout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 2.2rem;
+  max-width: 920px;
+  width: 95%;
+  margin: 0 auto;
+  padding: 1rem 0;
+  position: relative;
+}
+
+.munna-left {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  flex: 1 1 300px;
+}
+
+.munna-title-wrap {
+  position: relative;
+  text-align: center;
+
+  .munna-hat {
+    position: absolute;
+    top: -28px;
+    right: -18px;
+    width: 64px;
+    transform: rotate(16deg);
+    pointer-events: none;
+  }
+
+  .munna-h1 {
+    font-family: 'Titan One', 'Outfit', sans-serif;
+    font-size: 4.4rem;
+    line-height: 1.02;
+    color: #fff;
+    -webkit-text-stroke: 2.5px #333;
+    text-shadow: 4px 4px 0 #333;
+    margin: 0;
+
+    span {
+      display: block;
+      color: #ff7882;
+    }
+  }
+}
+
+.munna-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: #ff7882;
+  color: #fff;
+  border: 2.5px solid #333;
+  border-radius: 999px;
+  padding: 0.55rem 1.4rem;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  font-size: 1.45rem;
+  box-shadow: 3px 3px 0 #333;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+
+  &:hover {
+    transform: translate(-1px, -1px);
+  }
+
+  &--light {
+    background: #fff;
+    color: #333;
+  }
+}
+
+.munna-pills-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  justify-content: center;
+}
+
+.munna-right {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1 1 260px;
+
+  .munna-avatar-ring {
+    width: 210px;
+    height: 210px;
+    border-radius: 50%;
+    border: 4px solid #333;
+    box-shadow: 6px 6px 0 #ff7882;
+    overflow: hidden;
+    background: #fff;
+
+    .bd-pic {
+      position: static;
+      transform: none;
+      width: 100%;
+      height: 100%;
+      border: none;
+      border-radius: 50%;
+    }
+  }
+
+  .munna-name-tag {
+    margin-top: -18px;
+    background: #ff7882;
+    color: #fff;
+    border: 2.5px solid #333;
+    border-radius: 999px;
+    padding: 0.4rem 1.8rem;
+    font-family: 'Courgette', cursive;
+    font-size: 1.8rem;
+    box-shadow: 3px 3px 0 #333;
+    z-index: 3;
+  }
+
+  .munna-smiley {
+    position: absolute;
+    bottom: 24px;
+    left: 10px;
+    width: 52px;
+    transform: rotate(-12deg);
+    pointer-events: none;
+  }
+
+  .munna-balloon {
+    position: absolute;
+    top: -14px;
+    right: 6px;
+    width: 56px;
+    animation: floatLetter 3s ease-in-out infinite alternate;
+    pointer-events: none;
+  }
+}
+
+body.grid-theme .back-btn {
+  background: #fff;
+  color: #333;
+  border: 2.5px solid #333;
+  box-shadow: 3px 3px 0 #333;
+}
+
+body.grid-theme .next-btn {
+  background: #ff7882 !important;
+  color: #fff !important;
+  border: 2.5px solid #333 !important;
+  box-shadow: 3px 3px 0 #333 !important;
+}
+
+.flag,
+.balloon {
+  opacity: 0.22;
+  pointer-events: none;
+  filter: blur(0.5px);
+}
+
+// Soft blurred moonlight cast on wall (Shizu-ka inspo)
+.darkroom {
+  background: radial-gradient(circle at 50% 45%, #0f1328 0%, #080a16 70%, #05060e 100%) !important;
+}
+
+.darkroom-window {
+  position: fixed;
+  top: 12%;
+  left: 30%;
+  width: 220px;
+  height: 260px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 14px;
+  transform: skewX(-16deg) rotate(-10deg);
+  filter: blur(12px);
+  opacity: 0.45;
+  pointer-events: none;
+  z-index: 1;
+
+  span {
+    background: linear-gradient(135deg, rgba(148, 163, 184, 0.35), rgba(100, 116, 139, 0.14));
+    border-radius: 4px;
+  }
+}
+
+.darkroom-script {
+  position: fixed;
+  left: 8%;
+  top: 34%;
+  max-width: 460px;
+  text-align: left;
+  z-index: 10;
+
+  .script-beat {
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 0.75s ease, transform 0.75s ease;
+
+    &.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .script-slug {
+    font-family: 'Courier New', monospace;
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: #f59e0b;
+    margin-bottom: 1.1rem;
+  }
+
+  .script-line {
+    font-family: 'Courier New', monospace;
+    font-size: 2.3rem;
+    color: #f8fafc;
+    margin-bottom: 0.8rem;
+  }
+
+  .script-sub {
+    font-family: 'Courier New', monospace;
+    font-size: 1.55rem;
+    color: rgba(226, 232, 240, 0.85);
+  }
+}
+
+// Music Toggle Button
+.music-toggle {
+  position: fixed;
+  top: 1.2rem;
+  right: 1.2rem;
+  z-index: 200;
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #fff;
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.3rem;
+  padding: 0.6rem 1.2rem;
+  border-radius: 999px;
+  cursor: pointer;
+  display: none;
+  transition: transform 0.2s ease, background 0.2s ease;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.28);
+    transform: scale(1.05);
+  }
+}
+
+// Sound Hint in Dark Room
+.sound-hint {
+  position: fixed;
+  top: 1.4rem;
+  right: 1.6rem;
+  z-index: 200;
+  font-family: 'Courier New', monospace;
+  font-size: 1.15rem;
+  letter-spacing: 1px;
+  color: rgba(255, 247, 237, 0.72);
+  pointer-events: none;
+}
+
+// String bulbs: curved SVG wire + dim bulbs in dark room, glowing when lights-on!
+.string-bulbs {
+  position: fixed;
+  top: 36px;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-evenly;
+  pointer-events: none;
+  z-index: 1001;
+  padding: 10px 2rem 0;
+  opacity: 1;
+
+  .festoon-wire-svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 36px;
+    pointer-events: none;
+  }
+
+  .bulb-dot {
+    opacity: 0.22;
+    box-shadow: none !important;
+    transition: opacity 0.6s ease, box-shadow 0.6s ease;
+  }
+
+  body.lights-on & .bulb-dot {
+    opacity: 1;
+  }
+
+  .bulb-dot {
+    width: 14px;
+    height: 20px;
+    border-radius: 50% 50% 60% 60%;
+    position: relative;
+    animation: bulbGlow 2.4s ease-in-out infinite alternate;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 6px;
+      height: 6px;
+      background: #444;
+      border-radius: 2px;
+    }
+
+    &:nth-child(1) { background: #ffd166; box-shadow: 0 0 14px #ffd166; animation-delay: 0s; }
+    &:nth-child(2) { background: #ff6b6b; box-shadow: 0 0 14px #ff6b6b; animation-delay: 0.4s; }
+    &:nth-child(3) { background: #4ecdc4; box-shadow: 0 0 14px #4ecdc4; animation-delay: 0.8s; }
+    &:nth-child(4) { background: #a78bfa; box-shadow: 0 0 14px #a78bfa; animation-delay: 1.2s; }
+    &:nth-child(5) { background: #f472b6; box-shadow: 0 0 14px #f472b6; animation-delay: 1.6s; }
+    &:nth-child(6) { background: #60a5fa; box-shadow: 0 0 14px #60a5fa; animation-delay: 2.0s; }
+  }
+}
+
+@keyframes bulbGlow {
+  0% { opacity: 0.45; transform: scale(0.95); }
+  100% { opacity: 1; transform: scale(1.08); }
+}
+
+// K I S H U Floating Letter Balloons
+.kishu-balloons {
+  display: flex;
+  gap: 0.9rem;
+  justify-content: center;
+  margin-bottom: 0.6rem;
+  z-index: 6;
+
+  .letter-balloon {
+    width: 3.4rem;
+    height: 4rem;
+    border-radius: 50% 50% 48% 48%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 1.7rem;
+    color: #fff;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+    box-shadow: inset -4px -6px 10px rgba(0, 0, 0, 0.18), 0 6px 16px rgba(0, 0, 0, 0.25);
+    animation: floatLetter 3.2s ease-in-out infinite alternate;
+    position: relative;
+
+    &::after {
+      content: "";
+      position: absolute;
+      bottom: -14px;
+      width: 1px;
+      height: 14px;
+      background: rgba(255, 255, 255, 0.6);
+    }
+
+    &:nth-child(1) { background: #ff6b6b; animation-delay: 0s; }
+    &:nth-child(2) { background: #f59e0b; animation-delay: 0.3s; }
+    &:nth-child(3) { background: #10b981; animation-delay: 0.6s; }
+    &:nth-child(4) { background: #3b82f6; animation-delay: 0.9s; }
+    &:nth-child(5) { background: #a855f7; animation-delay: 1.2s; }
+  }
+}
+
+@keyframes floatLetter {
+  0% { transform: translateY(0px) rotate(-3deg); }
+  100% { transform: translateY(-8px) rotate(3deg); }
+}
+
+// Blow Candles Button & Extinguished State
+.blow-candles-btn {
+  background: linear-gradient(135deg, #f59e0b, #ef4444);
+  color: #fff;
+  border: none;
+  padding: 0.75rem 1.6rem;
+  border-radius: 999px;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  font-size: 1.4rem;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(245, 158, 11, 0.45);
+  transition: transform 0.2s ease, opacity 0.3s ease;
+  margin-top: 0.6rem;
+
+  &:hover {
+    transform: translateY(-2px) scale(1.04);
+  }
+
+  &.blown {
+    background: rgba(255, 255, 255, 0.2);
+    box-shadow: none;
+    cursor: default;
+  }
+}
+
+.fuego.extinguished {
+  opacity: 0 !important;
+  transform: scale(0.2) translateY(-10px);
+  transition: all 0.5s ease;
+  animation: none !important;
+}
+
+// Nav Row (Back + Next — perfectly aligned!)
+.nav-row {
+  display: flex;
+  gap: 1.2rem;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  margin-top: 0.8rem;
+
+  .next-btn,
+  .back-btn {
+    margin: 0 !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 4.2rem;
+    padding: 0.8rem 2rem;
+    border-radius: 999px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    transition: all 0.25s ease;
+  }
+}
+
+.back-btn {
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.28);
+    transform: translateX(-2px);
+  }
+}
+
+// Memories Scrapbook Frame
+.frame-memories {
+  width: 100%;
+  max-height: 88vh;
+  overflow-y: auto;
+  justify-content: flex-start !important;
+  padding: 1rem 1.2rem 2.5rem;
+  scrollbar-width: thin;
+
+  .memories-header {
+    h2 {
+      font-family: 'Courgette', cursive;
+      font-size: 3rem;
+      color: #ffd700;
+      margin-bottom: 0.3rem;
+    }
+
+    p {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.4rem;
+      color: rgba(255, 255, 255, 0.88);
+    }
+  }
+}
+
+.memories-gallery {
+  width: 100%;
+  max-width: 960px;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.memories-block {
+  width: 100%;
+}
+
+.memories-subheading {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.8rem;
+  color: #fff;
+  margin-bottom: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+
+  .sound-badge {
+    font-size: 1.15rem;
+    background: rgba(16, 185, 129, 0.25);
+    border: 1px solid rgba(16, 185, 129, 0.6);
+    color: #a7f3d0;
+    padding: 0.25rem 0.8rem;
+    border-radius: 999px;
+  }
+}
+
+.scrapbook-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 2rem;
+  padding: 0.6rem;
+}
+
+.polaroid-card {
+  position: relative;
+  background: #fdfbf7;
+  padding: 1.1rem 1.1rem 1.6rem;
+  border-radius: 6px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38);
+  transform: rotate(var(--tilt, 0deg));
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  color: #222;
+
+  &:hover {
+    transform: rotate(0deg) scale(1.02);
+    box-shadow: 0 16px 34px rgba(0, 0, 0, 0.5);
+    z-index: 5;
+  }
+
+  .washi-tape {
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 82px;
+    height: auto;
+    pointer-events: none;
+    z-index: 3;
+    opacity: 0.92;
+  }
+
+  .corner-sticker {
+    position: absolute;
+    bottom: -10px;
+    right: -10px;
+    width: 44px;
+    height: auto;
+    pointer-events: none;
+    filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.25));
+  }
+
+  video,
+  .polaroid-photo {
+    width: 100%;
+    max-height: 260px;
+    object-fit: contain;
+    background: #111;
+    border-radius: 4px;
+    display: block;
+  }
+
+  &.photo-card {
+    cursor: zoom-in;
+
+    .polaroid-photo {
+      background: #eee;
+    }
+  }
+
+  .polaroid-caption {
+    margin-top: 0.8rem;
+    font-family: 'Courgette', cursive;
+    font-size: 1.45rem;
+    color: #333;
+    text-align: center;
+  }
+}
+
+.memories-empty {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 1.5rem;
+  padding: 2rem;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+}
+
+.spotlight-video-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: 0.8rem;
+
+  .spotlight-card {
+    max-width: 380px;
+    width: 100%;
+
+    video {
+      max-height: 360px;
+    }
+  }
+}
+
+// Ensure Birthday Card never clips Back/Next buttons
+.frame-card {
+  max-height: 92vh;
+  overflow-y: auto;
+  justify-content: flex-start !important;
+  padding: 1.8rem 0 2.8rem;
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+
+  .img-back {
+    height: 16rem;
+    width: 16rem;
+  }
+}
+
+// Gen-Z Birthday Receipt / Era Card
+.era-receipt {
+  background: #fffbeb;
+  color: #1f2937;
+  font-family: 'Courier New', monospace;
+  padding: 1rem 1.4rem;
+  border-radius: 6px;
+  max-width: 320px;
+  width: 90%;
+  margin: 0.4rem auto 0;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+  text-align: left;
+  border-top: 4px dashed #d97706;
+  border-bottom: 4px dashed #d97706;
+
+  .receipt-title {
+    text-align: center;
+    font-weight: 700;
+    font-size: 1.35rem;
+    letter-spacing: 1px;
+    margin-bottom: 0.6rem;
+    border-bottom: 1px dashed #9ca3af;
+    padding-bottom: 0.4rem;
+  }
+
+  .receipt-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.2rem;
+    margin: 0.3rem 0;
+  }
+
+  .receipt-footer {
+    text-align: center;
+    font-size: 1.1rem;
+    margin-top: 0.6rem;
+    padding-top: 0.4rem;
+    border-top: 1px dashed #9ca3af;
+    color: #b45309;
+    font-weight: 700;
+  }
+}
+
+// Shizu-ka Wall Projector for Kishu's Snapshots
+.photos-mode-bar {
+  display: flex;
+  gap: 0.8rem;
+  justify-content: center;
+  margin-bottom: 0.6rem;
+}
+
+.mode-pill {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #e2e8f0;
+  padding: 0.45rem 1.2rem;
+  border-radius: 999px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &.active {
+    background: linear-gradient(135deg, #f59e0b, #ec4899);
+    border-color: transparent;
+    color: #fff;
+  }
+}
+
+.projector-stage {
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.proj-screen {
+  width: 100%;
+  height: 310px;
+  background: linear-gradient(rgba(255, 247, 237, 0.04), rgba(255, 247, 237, 0.04)), #0b0d1b;
+  border-radius: 10px;
+  box-shadow: 0 0 42px rgba(251, 191, 36, 0.22), 0 0 0 1px rgba(255, 247, 237, 0.1);
+  transform: perspective(900px) rotateX(2.5deg);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, transparent 58%, rgba(251, 191, 36, 0.14) 100%);
+    pointer-events: none;
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: opacity 0.35s ease;
+  }
+
+  .proj-starring {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.9rem;
+    padding: 1.5rem;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(ellipse 72% 66% at 50% 46%, rgba(255, 247, 237, 0.24), rgba(251, 191, 36, 0.12) 60%, transparent 100%);
+
+    .starring-label {
+      font-family: 'Courier New', monospace;
+      font-size: 1.25rem;
+      letter-spacing: 3px;
+      color: #fef3c7;
+    }
+
+    .starring-pic {
+      width: 145px;
+      height: 145px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 2px solid rgba(254, 243, 199, 0.5);
+    }
+
+    .starring-name {
+      font-family: 'Courgette', cursive;
+      font-size: 2.6rem;
+      letter-spacing: 3px;
+      color: #fef3c7;
+    }
+  }
+}
+
+.proj-beam {
+  width: 85%;
+  height: 36px;
+  background: linear-gradient(to top, rgba(251, 191, 36, 0.24), rgba(251, 191, 36, 0.04));
+  clip-path: polygon(0 0, 100% 0, 56% 100%, 44% 100%);
+  pointer-events: none;
+}
+
+.proj-machine-svg {
+  width: 108px;
+  height: auto;
+  margin-top: -6px;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.6));
+  pointer-events: none;
+}
+
+.tape-next-btn {
+  background: #fef3c7;
+  color: #1f2937;
+  font-family: 'Courgette', cursive;
+  font-size: 1.55rem;
+  font-weight: 700;
+  padding: 0.6rem 1.8rem;
+  border: none;
+  border-radius: 3px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  transform: rotate(-1.5deg);
+  cursor: pointer;
+  transition: transform 0.2s ease;
+
+  &:hover {
+    transform: rotate(0deg) scale(1.05);
+  }
+}
+
+.proj-controls {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  margin-top: 0.2rem;
+
+  .proj-counter {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.3rem;
+    color: rgba(255, 255, 255, 0.8);
+  }
+}
+
+// 3D Coverflow Memories Carousel (Twilight Sky + Full Moon + Hills)
+.frame-videos {
+  position: relative;
+  overflow: hidden !important;
+  background: linear-gradient(180deg, #12153a 0%, #3b1d60 48%, #c95b8b 88%, #f4978e 100%) !important;
+
+  &::before {
+    // Glowing Full Moon
+    content: "";
+    position: absolute;
+    top: 3.5rem;
+    right: 6%;
+    width: 115px;
+    height: 115px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #fffbeb, #fde68a 60%, rgba(251, 191, 36, 0.35) 100%);
+    box-shadow: 0 0 60px rgba(254, 240, 138, 0.55);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  &::after {
+    // Wavy dark hills at bottom
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 110px;
+    background: #0d0b21;
+    clip-path: polygon(0 45%, 18% 22%, 38% 58%, 62% 28%, 84% 10%, 100% 42%, 100% 100%, 0 100%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .memories-header,
+  .memories-gallery,
+  .nav-row {
+    position: relative;
+    z-index: 2;
+  }
+
+  .memories-header h2 {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #fff;
+    text-shadow: 0 2px 18px rgba(244, 114, 182, 0.75);
+  }
+}
+
+.coverflow-wrap {
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.coverflow-stage {
+  position: relative;
+  width: 100%;
+  height: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1000px;
+}
+
+.coverflow-card {
+  position: absolute;
+  width: 250px;
+  background: #fff;
+  padding: 1rem 1rem 1.4rem;
+  border-radius: 8px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.48);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease, filter 0.4s ease;
+  cursor: pointer;
+
+  video {
+    width: 100%;
+    height: 250px;
+    object-fit: contain;
+    background: #0f172a;
+    border-radius: 4px;
+    display: block;
+  }
+
+  &.is-center {
+    transform: translateX(0) scale(1) rotateY(0deg);
+    z-index: 5;
+    opacity: 1;
+    filter: none;
+    cursor: default;
+  }
+
+  &.is-left {
+    transform: translateX(-165px) scale(0.82) rotateY(16deg);
+    z-index: 2;
+    opacity: 0.78;
+    filter: brightness(0.78);
+  }
+
+  &.is-right {
+    transform: translateX(165px) scale(0.82) rotateY(-16deg);
+    z-index: 2;
+    opacity: 0.78;
+    filter: brightness(0.78);
+  }
+}
+
+.coverflow-controls {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+
+  .cf-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: none;
+    background: linear-gradient(135deg, #fde68a, #f472b6);
+    color: #1f2937;
+    font-size: 1.8rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(251, 191, 36, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease;
+
+    &:hover {
+      transform: scale(1.1);
+    }
+  }
+
+  .cf-counter {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: #fff;
+  }
+}
+
+// Munna-Scriptz Bunting Flags
+.munna-bunting {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+  z-index: 2;
+
+  img {
+    width: 240px;
+    max-width: 42vw;
+    height: auto;
+  }
+
+  .bunting-left { transform: rotate(-6deg) translate(-12px, -4px); }
+  .bunting-right { transform: rotate(6deg) translate(12px, -4px) scaleX(-1); }
+}
+
+// Falling Sakura Petals on Core Memories
+.sakura-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.sakura-petal {
+  position: absolute;
+  top: -10%;
+  font-size: 1.6rem;
+  opacity: 0.75;
+  animation: sakuraFall 7.5s linear infinite;
+}
+
+@keyframes sakuraFall {
+  0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
+  15% { opacity: 0.8; }
+  85% { opacity: 0.7; }
+  100% { transform: translateY(95vh) translateX(35px) rotate(320deg); opacity: 0; }
+}
+
+.wish-jar-box {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 1rem auto 0.6rem;
+}
+
+.jar-lid {
+  width: 74px;
+  height: 12px;
+  background: linear-gradient(to right, #d97706, #fbbf24, #d97706);
+  border-radius: 4px 4px 2px 2px;
+  border: 2px solid #78350f;
+  z-index: 3;
+}
+
+.jar-body {
+  position: relative;
+  width: 112px;
+  height: 118px;
+  background: linear-gradient(135deg, rgba(224, 242, 254, 0.72), rgba(186, 230, 253, 0.38));
+  border: 2.5px solid #64748b;
+  border-radius: 14px 14px 22px 22px;
+  box-shadow: inset 6px 0 12px rgba(255, 255, 255, 0.7), 0 8px 18px rgba(0, 0, 0, 0.14);
+  overflow: hidden;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &.mixing {
+    animation: jarShake 0.65s ease-in-out;
+
+    .jar-slip {
+      animation: slipSwirl 0.65s ease-in-out !important;
+    }
+  }
+}
+
+.jar-label {
+  position: relative;
+  z-index: 4;
+  background: #fef3c7;
+  color: #78350f;
+  font-family: 'Courgette', cursive;
+  font-size: 1.25rem;
+  padding: 0.2rem 0.75rem;
+  border-radius: 4px;
+  border: 1px solid #d97706;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.jar-slip {
+  position: absolute;
+  width: 28px;
+  height: 14px;
+  border-radius: 3px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+
+  &.slip-1 { bottom: 10px; left: 14px; background: #fda4af; transform: rotate(-18deg); }
+  &.slip-2 { bottom: 12px; right: 14px; background: #fde047; transform: rotate(22deg); }
+  &.slip-3 { bottom: 26px; left: 26px; background: #93c5fd; transform: rotate(10deg); }
+  &.slip-4 { bottom: 28px; right: 24px; background: #a7f3d0; transform: rotate(-14deg); }
+  &.slip-5 { bottom: 42px; left: 18px; background: #ddd6fe; transform: rotate(26deg); }
+  &.slip-6 { bottom: 44px; right: 18px; background: #fed7aa; transform: rotate(-22deg); }
+  &.slip-7 { bottom: 18px; left: 42px; background: #f9a8d4; transform: rotate(5deg); }
+}
+
+.pulled-wish-card {
+  margin-top: 0.9rem;
+  background: #fffbeb;
+  color: #4f46e5;
+  font-family: 'Courgette', cursive;
+  font-size: 1.5rem;
+  padding: 0.75rem 1.3rem;
+  border-radius: 8px;
+  border: 2px dashed #f59e0b;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+  opacity: 0;
+  transform: translateY(14px) scale(0.85);
+  transition: opacity 0.35s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  min-height: 2.8rem;
+
+  &.pop-out {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.finale-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  justify-content: center;
+  margin-top: 0.6rem;
+}
+
+@keyframes jarShake {
+  0%, 100% { transform: rotate(0deg); }
+  20% { transform: rotate(-9deg) translateY(-4px); }
+  40% { transform: rotate(9deg) translateY(-2px); }
+  60% { transform: rotate(-7deg) translateY(-4px); }
+  80% { transform: rotate(7deg); }
+}
+
+@keyframes slipSwirl {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  35% { transform: translate(12px, -28px) rotate(120deg); }
+  70% { transform: translate(-12px, -18px) rotate(240deg); }
+  100% { transform: translate(0, 0) rotate(360deg); }
+}
+
+// Photo Lightbox
+.lightbox-img {
+  width: 100%;
+  max-height: 68vh;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+// Motivation Typed Section
+.typed-motivation {
+  font-family: 'Inter', sans-serif;
+  font-size: 1.85rem;
+  line-height: 1.65;
+  color: #fff;
+  min-height: 8rem;
+  margin-top: 1.2rem;
+  padding: 1.6rem;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(6px);
+}
+
+// Finale non-romantic envelope & Wish Jar
+.finale-seal {
+  background: linear-gradient(135deg, #f59e0b, #fbbf24) !important;
+  box-shadow: 0 4px 18px rgba(251, 191, 36, 0.55) !important;
+}
+
+.wish-jar-btn,
+.replay-btn {
+  margin-top: 1.2rem;
+  padding: 0.7rem 1.5rem;
+  border-radius: 999px;
+  border: none;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  font-size: 1.35rem;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+
+  &:hover {
+    transform: scale(1.04);
+  }
+}
+
+.wish-jar-btn {
+  background: linear-gradient(135deg, #6366f1, #ec4899);
+  color: #fff;
+}
+
+.replay-btn {
+  background: #f3f4f6;
+  color: #1f2937;
+  margin-left: 0.5rem;
+}
+
+.wish-jar-output {
+  margin-top: 0.9rem;
+  font-family: 'Courgette', cursive;
+  font-size: 1.6rem;
+  color: #4f46e5;
+  min-height: 2.2rem;
+}

@@ -1,0 +1,411 @@
+// Swaying Pull-Cord Dark Room Opening
+.darkroom-cord-wrap {
+  position: fixed;
+  top: 42px;
+  right: 22%;
+  z-index: 1002;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: top center;
+  animation: cordSway 2.4s ease-in-out infinite alternate;
+  cursor: pointer;
+  user-select: none;
+
+  .cord-line {
+    width: 2px;
+    height: 185px;
+    background: linear-gradient(to bottom, #94a3b8, #e2e8f0);
+  }
+
+  .cord-tag {
+    background: #fef3c7;
+    color: #1f2937;
+    font-family: 'Courgette', cursive;
+    font-size: 1.35rem;
+    padding: 0.45rem 1rem;
+    border-radius: 4px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+    transform: rotate(-3deg);
+    margin-top: -6px;
+    white-space: nowrap;
+  }
+
+  .cord-bead {
+    width: 18px;
+    height: 24px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fde68a, #d97706);
+    box-shadow: 0 0 16px rgba(251, 191, 36, 0.65);
+    margin-top: 4px;
+  }
+
+  &:hover .cord-bead {
+    transform: scale(1.15);
+    box-shadow: 0 0 24px rgba(251, 191, 36, 0.95);
+  }
+}
+
+@keyframes cordSway {
+  0% { transform: rotate(-2.5deg); }
+  100% { transform: rotate(2.5deg); }
+}
+
+// Animated Tiered Cake (builds layer by layer!) + Floating Pastel Stickers + Matchbox + Knife Cut
+.frame-cake {
+  width: 100%;
+  justify-content: center !important;
+  gap: 1rem !important;
+  padding: 2.5rem 1rem 1.5rem;
+  position: relative;
+
+  .cake-deco-sticker {
+    position: absolute;
+    pointer-events: none;
+    z-index: 2;
+    opacity: 0.9;
+    filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.35));
+    animation: floatSticker 5s ease-in-out infinite alternate;
+
+    &--cat { top: 12%; left: 6%; width: 68px; transform: rotate(-10deg); }
+    &--tape1 { top: 8%; left: 26%; width: 72px; transform: rotate(-16deg); animation-delay: 0.5s; }
+    &--lavender { top: 12%; right: 18%; width: 58px; transform: rotate(18deg); animation-delay: 1s; }
+    &--tape2 { bottom: 10%; left: 28%; width: 68px; transform: rotate(12deg); animation-delay: 1.5s; }
+    &--flower { bottom: 12%; left: 8%; width: 62px; transform: rotate(-8deg); animation-delay: 0.8s; }
+  }
+
+  @media (max-width: 600px) {
+    .cake-deco-sticker { width: 46px; opacity: 0.75; }
+  }
+
+  .cake-title {
+    font-family: 'Courgette', cursive;
+    font-size: 2.7rem;
+    color: #ffd700;
+    text-shadow: 0 2px 14px rgba(255, 215, 0, 0.35);
+    margin: 0;
+  }
+
+  .cake-subtitle {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.45rem;
+    color: rgba(255, 255, 255, 0.9);
+    margin: 0;
+    min-height: 2rem;
+  }
+}
+
+@keyframes floatSticker {
+  0% { transform: translateY(0px) rotate(-6deg); }
+  100% { transform: translateY(-10px) rotate(6deg); }
+}
+
+.cake-stage {
+  position: relative;
+  width: 310px;
+  height: 245px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  margin: 0.4rem auto;
+  user-select: none;
+}
+
+.matchbox-wrap {
+  position: absolute;
+  left: -12px;
+  bottom: 12px;
+  z-index: 12;
+}
+
+.matchbox-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: transform 0.2s ease, filter 0.2s ease;
+
+  img {
+    width: 82px;
+    height: auto;
+    display: block;
+    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.5));
+  }
+
+  &:hover {
+    transform: scale(1.08) rotate(-3deg);
+    filter: drop-shadow(0 0 12px rgba(251, 191, 36, 0.65));
+  }
+
+  &.lit {
+    filter: drop-shadow(0 0 16px rgba(251, 191, 36, 0.85));
+  }
+}
+
+// Realistic SVG Matchstick that follows cursor/touch
+.floating-match {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  display: none;
+  transform: translate(-18px, -16px) rotate(28deg);
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45));
+
+  &.active {
+    display: block;
+  }
+
+  .match-svg-flame {
+    transform-origin: 20px 26px;
+    animation: flameFlicker 0.25s infinite alternate;
+  }
+}
+
+// Realistic SVG Cake Knife
+.floating-knife {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  display: none;
+  transform: translate(-20px, -25px) rotate(-25deg);
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.45));
+  transition: transform 0.15s ease;
+
+  &.active {
+    display: block;
+  }
+
+  &.cutting {
+    transform: translate(-20px, -5px) rotate(-42deg);
+  }
+}
+
+// 3-Tiered CSS Birthday Cake (Layer-by-Layer Drop-In Animation)
+.css-cake {
+  position: relative;
+  width: 220px;
+  height: 205px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+
+  &.cut-ready {
+    cursor: pointer;
+  }
+
+  .cake-cut-line {
+    position: absolute;
+    bottom: 14px;
+    left: 50%;
+    width: 0;
+    height: 158px;
+    background: rgba(15, 23, 42, 0.75);
+    transform: translateX(-50%);
+    z-index: 9;
+    transition: width 0.35s ease;
+    pointer-events: none;
+    border-radius: 2px;
+  }
+
+  &.sliced {
+    .cake-cut-line {
+      width: 6px;
+    }
+
+    .tier-top {
+      transform: translateX(-4px) rotate(-1.5deg);
+    }
+
+    .tier-middle {
+      transform: translateX(3px);
+    }
+  }
+}
+
+@keyframes layerDrop {
+  0% {
+    opacity: 0;
+    transform: translateY(-42px) scale(0.92);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(3px) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.cake-plate {
+  width: 246px;
+  height: 14px;
+  background: linear-gradient(to right, #cbd5e1, #f8fafc, #cbd5e1);
+  border-radius: 50%;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  animation: layerDrop 0.45s ease forwards 0.1s;
+}
+
+.cake-tier {
+  position: relative;
+  border-radius: 10px 10px 4px 4px;
+  box-shadow: inset 0 -6px 12px rgba(0, 0, 0, 0.18);
+  opacity: 0;
+  transition: transform 0.45s ease;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 16px;
+    background: #fff7ed;
+    border-radius: 10px 10px 12px 12px;
+    box-shadow: 0 3px 0 rgba(253, 186, 116, 0.5);
+  }
+}
+
+.tier-bottom {
+  width: 210px;
+  height: 60px;
+  background: linear-gradient(to right, #f472b6, #ec4899, #db2777);
+  animation: layerDrop 0.5s ease forwards 0.35s;
+}
+
+.tier-middle {
+  width: 164px;
+  height: 50px;
+  background: linear-gradient(to right, #a78bfa, #8b5cf6, #7c3aed);
+  animation: layerDrop 0.5s ease forwards 0.65s;
+}
+
+.tier-top {
+  width: 118px;
+  height: 44px;
+  background: linear-gradient(to right, #fbbf24, #f59e0b, #d97706);
+  animation: layerDrop 0.5s ease forwards 0.95s;
+}
+
+// Number "1" and "5" Candles for 15th Birthday!
+.cake-candles-row {
+  display: flex;
+  justify-content: center;
+  gap: 1.4rem;
+  width: 116px;
+  margin-bottom: -4px;
+  z-index: 6;
+  opacity: 0;
+  animation: layerDrop 0.45s ease forwards 1.25s;
+}
+
+.candle-unit {
+  position: relative;
+  width: 30px;
+  height: 56px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+
+  .candle-num {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 800;
+    font-size: 3.6rem;
+    line-height: 0.9;
+    background: linear-gradient(180deg, #fffbeb 0%, #fde047 55%, #f59e0b 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.45));
+  }
+
+  .candle-wick {
+    width: 2.5px;
+    height: 7px;
+    background: #1f2937;
+    margin-bottom: 1px;
+  }
+
+  .candle-flame {
+    position: absolute;
+    top: -12px;
+    width: 14px;
+    height: 20px;
+    border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+    background: radial-gradient(circle at 50% 70%, #ffffff 10%, #fde047 45%, #f97316 85%, transparent 100%);
+    box-shadow: 0 0 18px 6px rgba(253, 224, 71, 0.65);
+    opacity: 0;
+    transform: scale(0.2);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    pointer-events: none;
+  }
+
+  &.lit .candle-flame {
+    opacity: 1;
+    transform: scale(1);
+    animation: flameFlicker 0.35s infinite alternate;
+  }
+
+  &.blowing .candle-flame {
+    transform: scale(0.7) skewX(24deg);
+    opacity: 0.4;
+  }
+
+  &.unlit-hint .candle-wick {
+    box-shadow: 0 0 12px 4px rgba(251, 191, 36, 0.95);
+  }
+}
+
+@keyframes flameFlicker {
+  0% { transform: scale(1) rotate(-2deg); }
+  100% { transform: scale(1.08, 0.94) rotate(2deg); }
+}
+
+.cake-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+}
+
+.cake-btn {
+  border: none;
+  border-radius: 999px;
+  padding: 0.85rem 1.9rem;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  font-size: 1.45rem;
+  cursor: pointer;
+  color: #fff;
+  margin: 0;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+
+  &:hover {
+    transform: translateY(-2px) scale(1.03);
+  }
+
+  &--light-all {
+    background: linear-gradient(135deg, #f59e0b, #ef4444);
+    box-shadow: 0 4px 16px rgba(245, 158, 11, 0.4);
+  }
+
+  &--blow {
+    background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+    box-shadow: 0 4px 16px rgba(59, 130, 246, 0.45);
+    display: none;
+  }
+
+  &--cut {
+    background: linear-gradient(135deg, #ec4899, #f59e0b);
+    box-shadow: 0 4px 18px rgba(236, 72, 153, 0.45);
+    display: none;
+  }
+}

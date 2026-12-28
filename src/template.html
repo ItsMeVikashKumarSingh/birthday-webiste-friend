@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta name="theme-color" content="#141852" />
+    <meta name="msapplication-navbutton-color" content="#141852" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="#141852" />
+
+    <title>Happy Birthday, {{^NAME}}! | Main Character Era ✨</title>
+    <meta name="title" content="Happy Birthday, {{^NAME}}!" />
+    <meta name="description" content="A special birthday surprise crafted for {{^NAME}} ({{^NICKNAME}})" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Courgette&family=Inter:wght@400;700&family=Outfit:wght@400;700;800&family=Titan+One&display=swap" rel="stylesheet">
+
+    {{^READ_TIME}}
+
+    <link rel="stylesheet" href="./scss/main.scss" />
+
+    <link rel="apple-touch-icon" sizes="180x180" href="./resources/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="./resources/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="./resources/favicon/favicon-16x16.png">
+    <link rel="manifest" href="./resources/favicon/site.webmanifest">
+
+    <script src="./js/index.js" type="module" defer></script>
+
+    <script>
+      window.SENDER_NAME = "{{^SENDER_NAME}}";
+    </script>
+  </head>
+  <body>
+    <!-- Audio (No gunshot blast.mp3!) -->
+    <audio class="hbd-aud">
+      <source src="./resources/sfx/hbd.mp3" type="audio/mpeg" />
+    </audio>
+    <audio class="switch-aud">
+      <source src="./resources/sfx/switch.mp3" type="audio/mpeg" />
+    </audio>
+
+    <div class="scene-counter" id="sceneCounter">SCENE 0 OF 8</div>
+    <div class="sound-hint" id="soundHint">(SOUND ON, IF YOU CAN)</div>
+    <button class="music-toggle" id="musicToggle" title="Toggle Music">🔊 Music On</button>
+
+    <!-- Realistic SVG Matchstick -->
+    <div class="floating-match" id="floatingMatch" aria-hidden="true">
+      <svg width="42" height="86" viewBox="0 0 42 86" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Outer Halo -->
+        <circle cx="21" cy="18" r="16" fill="url(#flameHalo)" />
+        <!-- Flame -->
+        <path class="match-svg-flame" d="M21 2C26 10 29 15 27 21C25.5 25 23 27 21 27C19 27 16.5 25 15 21C13 15 16 10 21 2Z" fill="url(#flameGrad)" />
+        <path class="match-svg-flame" d="M21 10C23.5 14 25 17 24 21C23 23.5 22 25 21 25C20 25 19 23.5 18 21C17 17 18.5 14 21 10Z" fill="#FFFBEB" />
+        <!-- Match Head -->
+        <ellipse cx="21" cy="29" rx="4.5" ry="6" fill="#7F1D1D" />
+        <ellipse cx="20" cy="28" rx="1.8" ry="2.5" fill="#F97316" opacity="0.7" />
+        <!-- Wooden Stick -->
+        <rect x="18.5" y="34" width="5" height="48" rx="2" fill="url(#woodGrad)" />
+        <defs>
+          <radialGradient id="flameHalo" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(21 18) scale(16)">
+            <stop stop-color="#FDE047" stop-opacity="0.55" />
+            <stop offset="1" stop-color="#F97316" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient id="flameGrad" x1="21" y1="2" x2="21" y2="27" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#FEF08A" />
+            <stop offset="0.5" stop-color="#F59E0B" />
+            <stop offset="1" stop-color="#EA580C" />
+          </linearGradient>
+          <linearGradient id="woodGrad" x1="18.5" y1="34" x2="23.5" y2="82" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#E7C9A9" />
+            <stop offset="1" stop-color="#B08458" />
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+
+    <!-- Realistic SVG Cake Knife -->
+    <div class="floating-knife" id="floatingKnife" aria-hidden="true">
+      <svg width="78" height="78" viewBox="0 0 78 78" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Blade -->
+        <path d="M10 62L46 26L53 33C42 46 26 59 10 62Z" fill="url(#bladeGrad)" stroke="#CBD5E1" stroke-width="1.2" />
+        <!-- Handle -->
+        <rect x="47" y="23" width="22" height="9" rx="4.5" transform="rotate(-45 47 23)" fill="#EC4899" stroke="#FBCFE8" stroke-width="1.2" />
+        <defs>
+          <linearGradient id="bladeGrad" x1="10" y1="62" x2="53" y2="26" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#F8FAFC" />
+            <stop offset="1" stop-color="#94A3B8" />
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+
+    <div class="content">
+      <!-- Curved festoon wire + string bulbs (Shizu-ka inspo) -->
+      <div class="string-bulbs" aria-hidden="true">
+        <svg class="festoon-wire-svg" viewBox="0 0 1200 40" preserveAspectRatio="none">
+          <path d="M0,4 Q600,36 1200,4" fill="none" stroke="rgba(148, 163, 184, 0.35)" stroke-width="2" />
+        </svg>
+        <span class="bulb-dot"></span>
+        <span class="bulb-dot"></span>
+        <span class="bulb-dot"></span>
+        <span class="bulb-dot"></span>
+        <span class="bulb-dot"></span>
+        <span class="bulb-dot"></span>
+      </div>
+
+      <div class="celebration-bg">
+        <div class="floating-heart" style="left: 10%; animation-delay: 0s;">✨</div>
+        <div class="floating-heart" style="left: 30%; animation-delay: 2s;">🌟</div>
+        <div class="floating-heart" style="left: 50%; animation-delay: 4s;">🎉</div>
+        <div class="floating-heart" style="left: 70%; animation-delay: 1s;">⭐</div>
+        <div class="floating-heart" style="left: 90%; animation-delay: 3s;">🎈</div>
+      </div>
+
+      <img src="./resources/img/flag-right.png" alt="flags" class="flag flag--c-left" />
+      <img src="./resources/img/flag-left.png" alt="flags" class="flag flag--left" />
+      <img src="./resources/img/flag-left.png" alt="flags" class="flag flag--c-right" />
+      <img src="./resources/img/flag-right.png" alt="flags" class="flag flag--right" />
+      <img src="./resources/img/balloon-left.png" alt="balloon-left" class="balloon balloon--left" />
+      <img src="./resources/img/balloon-right.png" alt="balloon-right" class="balloon balloon--right" />
+
+      <!-- Frame A: Animated Tiered Cake + Pastel Stickers + Matchstick + Knife Cut -->
+      <div class="frame frame-cake" style="display:none;">
+        <img src="./resources/stickers/cat-glasses.webp" alt="" class="cake-deco-sticker cake-deco-sticker--cat" />
+        <img src="./resources/stickers/tape-1.webp" alt="" class="cake-deco-sticker cake-deco-sticker--tape1" />
+        <img src="./resources/stickers/sticker-6.webp" alt="" class="cake-deco-sticker cake-deco-sticker--lavender" />
+        <img src="./resources/stickers/tape-4.webp" alt="" class="cake-deco-sticker cake-deco-sticker--tape2" />
+        <img src="./resources/stickers/sticker-3.webp" alt="" class="cake-deco-sticker cake-deco-sticker--flower" />
+
+        <div class="kishu-balloons" aria-label="K I S H U">
+          <span class="letter-balloon">K</span>
+          <span class="letter-balloon">I</span>
+          <span class="letter-balloon">S</span>
+          <span class="letter-balloon">H</span>
+          <span class="letter-balloon">U</span>
+        </div>
+
+        <h2 class="cake-title">Light the Candles, {{^NICKNAME}}! 🎂</h2>
+        <p class="cake-subtitle" id="cakeSubtitle">Strike the matchbox, then hold the match over each candle</p>
+
+        <div class="cake-stage">
+          <div class="matchbox-wrap">
+            <button class="matchbox-btn" id="strikeMatchBtn" type="button" aria-label="Strike Match">
+              <img src="./resources/img/matchbox.png" alt="Matchbox" />
+            </button>
+          </div>
+
+          <div class="css-cake" id="cssCake">
+            <div class="cake-cut-line"></div>
+            <div class="cake-candles-row">
+              <button class="candle-unit" type="button" aria-label="Candle 1">
+                <span class="candle-flame"></span>
+                <span class="candle-wick"></span>
+                <span class="candle-num">1</span>
+              </button>
+              <button class="candle-unit" type="button" aria-label="Candle 5">
+                <span class="candle-flame"></span>
+                <span class="candle-wick"></span>
+                <span class="candle-num">5</span>
+              </button>
+            </div>
+            <div class="cake-tier tier-top"></div>
+            <div class="cake-tier tier-middle"></div>
+            <div class="cake-tier tier-bottom"></div>
+            <div class="cake-plate"></div>
+          </div>
+        </div>
+
+        <div class="cake-actions">
+          <button class="cake-btn cake-btn--light-all" id="lightAllCandlesBtn" type="button">Light All Candles ✨</button>
+          <button class="cake-btn cake-btn--blow" id="blowOutCandlesBtn" type="button">Make a Wish &amp; Blow Candles 💨</button>
+          <button class="cake-btn cake-btn--cut" id="cutCakeBtn" type="button">Cut the Cake 🔪</button>
+          <button class="next-btn" id="nextFromCakeBtn" style="display:none;" type="button">Open Your Card ➔</button>
+        </div>
+      </div>
+
+      <!-- Frame 0: Munna-Scriptz Grid-Paper Birthday Card + Bunting + Gen-Z Era Receipt -->
+      <div class="frame frame-card">
+        <div class="munna-bunting" aria-hidden="true">
+          <img src="./resources/munna/1.png" alt="" class="bunting-left" />
+          <img src="./resources/munna/1.png" alt="" class="bunting-right" />
+        </div>
+        <div class="munna-card-layout">
+          <div class="munna-left">
+            <div class="munna-title-wrap">
+              <img src="./resources/munna/hat.png" alt="" class="munna-hat" />
+              <h1 class="munna-h1">Happy<span>Birthday</span></h1>
+            </div>
+            <div class="era-receipt">
+              <div class="receipt-title">★ KISHU'S 15TH ERA RECEIPT ★</div>
+              <div class="receipt-row"><span>CHAPTER 15</span><span>UNLOCKED</span></div>
+              <div class="receipt-row"><span>MAIN CHARACTER ENERGY</span><span>100%</span></div>
+              <div class="receipt-row"><span>RESILIENCE LEVEL</span><span>UNLIMITED</span></div>
+              <div class="receipt-row"><span>DREAM LIFE LOADING</span><span>██████████</span></div>
+              <div class="receipt-footer">NO GATEKEEPING. YOU'VE GOT THIS ✨</div>
+            </div>
+            <div class="munna-pills-row">
+              <span class="munna-pill">★ Turning 15 ★</span>
+              <button class="munna-pill munna-pill--light" id="openMsgModal" type="button">💌 Read Note</button>
+            </div>
+          </div>
+
+          <div class="munna-right">
+            <img src="./resources/munna/balloon1.png" alt="" class="munna-balloon" />
+            <div class="munna-avatar-ring">
+              <div class="bd-pic"></div>
+            </div>
+            <div class="munna-name-tag">Dear {{^NICKNAME}}</div>
+            <img src="./resources/munna/smiley_icon.png" alt="" class="munna-smiley" />
+          </div>
+        </div>
+
+        <img class="bd-pic-2" src="./pic2.jpeg" alt="" style="display:none;" />
+
+        <div class="nav-row">
+          <button class="back-btn" id="backToCake">← Back</button>
+          <button class="next-btn" id="nextToNasa">Next ➔</button>
+        </div>
+      </div>
+
+      <!-- Frame 1: Optional Scroll Message -->
+      <div class="frame frame2">
+        <div class="scroll">
+          <div class="text">{{^SCROLL_MSG}}</div>
+        </div>
+      </div>
+
+      <!-- Frame 2: NASA Earth Name Surprise -->
+      <div class="frame frame-nasa" style="display:none;">
+        <div class="nasa-container">
+          <h2>Written by Nature 🌍</h2>
+          <div class="nasa-intro">{{^NASA_INTRO}}</div>
+          <img class="nasa-pic" src="./pic2.jpeg" alt="KISHU spelled by Earth landmarks from space" />
+          <div class="msg-card-btn nasa-btn" id="openNasaModal">View satellite details 🛰️</div>
+        </div>
+        <div class="nav-row">
+          <button class="back-btn" id="backToCard">← Back</button>
+          <button class="next-btn" id="nextToHerVideo">Next ➔</button>
+        </div>
+      </div>
+
+      <!-- Frame 3: Kishu's Spotlight Video (Separate Page!) -->
+      <div class="frame frame-memories frame-her-video" style="display:none;">
+        <div class="memories-header">
+          <h2>Main Character Spotlight ✨</h2>
+          <p>Just Kishu being Kishu</p>
+        </div>
+        <div class="memories-gallery" id="herVideoGallery"></div>
+        <div class="nav-row">
+          <button class="back-btn" id="backToNasa">← Back</button>
+          <button class="next-btn" id="nextToPhotos">Snapshots 📸 ➔</button>
+        </div>
+      </div>
+
+      <!-- Frame 4: Kishu's Snapshots (Her 14 Photos) -->
+      <div class="frame frame-memories frame-photos" style="display:none;">
+        <div class="memories-header">
+          <h2>Kishu's Snapshots 📸</h2>
+          <p>Tap any photo to zoom in</p>
+        </div>
+        <div class="memories-gallery" id="photosGallery"></div>
+        <div class="nav-row">
+          <button class="back-btn" id="backToHerVideo">← Back</button>
+          <button class="next-btn" id="nextToMemories">Core Memories 🎬 ➔</button>
+        </div>
+      </div>
+
+      <!-- Frame 5: Core Memories (Our 3 Memory Videos + Falling Sakura Petals) -->
+      <div class="frame frame-memories frame-videos" style="display:none;">
+        <div class="sakura-layer" aria-hidden="true">
+          <span class="sakura-petal" style="left:8%; animation-delay:0s;">🌸</span>
+          <span class="sakura-petal" style="left:24%; animation-delay:1.8s;">🌸</span>
+          <span class="sakura-petal" style="left:45%; animation-delay:0.9s;">🌸</span>
+          <span class="sakura-petal" style="left:68%; animation-delay:2.6s;">🌸</span>
+          <span class="sakura-petal" style="left:86%; animation-delay:1.3s;">🌸</span>
+        </div>
+        <div class="memories-header">
+          <h2>Core Memories 🎞️</h2>
+          <p>Unfiltered moments together</p>
+        </div>
+        <div class="memories-gallery" id="memoryVideosGallery"></div>
+        <div class="nav-row">
+          <button class="back-btn" id="backToPhotos">← Back</button>
+          <button class="next-btn" id="nextToWishes">Next ➔</button>
+        </div>
+      </div>
+
+      <!-- Frame 6: Motivational Page -->
+      <div class="frame frame-wishes" style="display:none;">
+        <div class="wishes-container">
+          <h2>{{^WISHES_TITLE}}</h2>
+          <div class="wishes-text">{{^WISHES}}</div>
+          <div class="typed-motivation" id="typedMotivation"></div>
+        </div>
+        <div class="nav-row">
+          <button class="back-btn" id="backToMemories">← Back</button>
+          <button class="next-btn" id="nextToPuzzle">Next ➔</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Birthday Message Modal -->
+    <div class="custom-modal" id="msgModal">
+      <div class="modal-overlay" id="closeMsgModalOverlay"></div>
+      <div class="parchment">
+        <button class="close-modal" id="closeMsgModal">&times;</button>
+        <div class="parchment-content">
+          <h2>For {{^NAME}}...</h2>
+          <div class="parchment-text">{{^HBD_MSG}}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- NASA Story Modal -->
+    <div class="custom-modal" id="nasaModal">
+      <div class="modal-overlay" id="closeNasaModalOverlay"></div>
+      <div class="parchment high-tech">
+        <button class="close-modal" id="closeNasaModal">&times;</button>
+        <div class="parchment-content">
+          <h2>Satellite Data Log 🛰️</h2>
+          <div class="parchment-text">{{^PIC2_CAPTION}}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Photo Lightbox Modal -->
+    <div class="custom-modal" id="photoLightbox">
+      <div class="modal-overlay" id="closeLightboxOverlay"></div>
+      <div class="parchment">
+        <button class="close-modal" id="closeLightbox">&times;</button>
+        <div class="parchment-content">
+          <img id="lightboxImg" class="lightbox-img" alt="Memory" />
+        </div>
+      </div>
+    </div>
+
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Cozy Dark Room Opening (Shizu-ka exact cinematic feel) -->
+    <div class="darkroom">
+      <div class="darkroom-window" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+      </div>
+      <div class="darkroom-script">
+        <p class="script-slug script-beat">INT. A DARK ROOM · <span id="darkRoomTime">TONIGHT</span></p>
+        <p class="script-line script-beat">Another year flew by in a blink, {{^NICKNAME}}.</p>
+        <p class="script-sub script-beat">Chapter 15 is officially here, and it is all yours.</p>
+        <p class="script-sub script-beat">Every light in this room is waiting for you to turn it on.</p>
+      </div>
+      <div class="darkroom-cord-wrap" id="pullCordBtn" role="button" tabindex="0" aria-label="Pull for the lights">
+        <div class="cord-line"></div>
+        <div class="cord-tag">Pull for the lights</div>
+        <div class="cord-bead"></div>
+      </div>
+    </div>
+
+    <div class="btn switch" style="display:none !important;"></div>
+    <div class="btn-ref" style="display:none !important;"></div>
+
+    <!-- Puzzle Section -->
+    <div class="puzzle-section" style="display: none;">
+      <div class="puzzle-container">
+        <h2>Pop the Balloons! 🎈</h2>
+        <p>Pop all 6 balloons to unlock your final note...</p>
+        <div class="balloon-garden" id="balloonGarden"></div>
+      </div>
+    </div>
+
+    <!-- Finale Envelope Section -->
+    <div class="love-letter-section" style="display: none;">
+      <main class="munna-finale">
+        <section class="munna cssletter z-10">
+          <div class="envelope" id="envelope">
+            <button class="munna heart finale-seal" id="openEnvelope">
+              <span class="munna heart-text">Open</span>
+            </button>
+            <span class="click-hint">Tap the gold seal to open ✨</span>
+            <div class="munna envelope-flap">
+              <div class="munna-flap-text">
+                <span class="munna-label">A Note For You</span>
+                <span class="munna-name">Dear {{^NAME}}</span>
+              </div>
+            </div>
+            <div class="munna envelope-folds">
+              <div class="munna envelope-left"></div>
+              <div class="munna envelope-right"></div>
+              <div class="munna envelope-bottom"></div>
+            </div>
+          </div>
+          <div class="munna letters" id="lettersContainer"></div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
