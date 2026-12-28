@@ -1123,6 +1123,32 @@ body.grid-theme .next-btn {
   100% { transform: translateY(95vh) translateX(35px) rotate(320deg); opacity: 0; }
 }
 
+.finale-end-card {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: 84vh !important;
+  overflow-y: auto !important;
+  width: min(92vw, 440px) !important;
+  padding: 1.8rem 1.4rem !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 0.45rem !important;
+  box-sizing: border-box !important;
+
+  p, cite {
+    margin: 0.2rem 0 !important;
+    text-align: center;
+  }
+
+  @media (max-width: 580px) {
+    padding: 1.3rem 1rem !important;
+    .jar-body { width: 94px; height: 96px; }
+    .pulled-wish-card { font-size: 1.3rem; padding: 0.55rem 1rem; }
+  }
+}
+
 .wish-jar-box {
   position: relative;
   display: flex;
