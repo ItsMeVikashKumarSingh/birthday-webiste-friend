@@ -1,5 +1,8 @@
 import { MEMORIES } from "./memoriesData.js";
 
+const VIDEO_BLOB_CACHE = new Map();
+const VIDEO_PROMISES = new Map();
+
 const preloadImage = (url) =>
   new Promise((resolve) => {
     const img = new Image();
@@ -8,13 +11,30 @@ const preloadImage = (url) =>
     img.src = url;
   });
 
-const warmCacheUrl = (url) =>
-  fetch(url, { cache: "force-cache" }).catch(() => {});
+const preloadVideoBlob = (url) => {
+  if (VIDEO_PROMISES.has(url)) return VIDEO_PROMISES.get(url);
+  const p = fetch(url)
+    .then((res) => (res.ok ? res.blob() : null))
+    .then((blob) => {
+      if (blob) {
+        const objUrl = URL.createObjectURL(blob);
+        VIDEO_BLOB_CACHE.set(url, objUrl);
+        return objUrl;
+      }
+      return url;
+    })
+    .catch(() => url);
+  VIDEO_PROMISES.set(url, p);
+  return p;
+};
 
-export const startBackgroundPreload = async () => {
+export const getCachedVideoUrl = (url) => VIDEO_BLOB_CACHE.get(url) || url;
+export const whenVideoReady = (url) => preloadVideoBlob(url);
+
+export const startBackgroundPreload = () => {
   const isDesktop = window.innerWidth >= 769;
 
-  // 1. Priority assets needed right after pulling the cord (cake, bg-1, card, NASA Earth)
+  // 1. Priority assets (backgrounds, matchbox, portraits)
   const priorityImages = [
     isDesktop
       ? new URL("../resources/backgrounds/bg-1-desktop.webp", import.meta.url).href
@@ -42,22 +62,14 @@ export const startBackgroundPreload = async () => {
       : new URL("../resources/backgrounds/bg-7.webp", import.meta.url).href,
   ];
 
-  await Promise.all(priorityImages.map(preloadImage));
+  // Fire all 3 streams immediately in parallel from Slide 0!
+  priorityImages.forEach(preloadImage);
 
-  // 2. Start preloading videos AND photos in parallel so videos are ready fast!
+  (MEMORIES.photos || []).forEach((p) => preloadImage(p.src));
+
   const videos = [
     ...(MEMORIES.herVideos || []).map((v) => v.src),
     ...(MEMORIES.memoryVideos || []).map((v) => v.src),
   ];
-
-  const videoPromise = Promise.all(videos.map(warmCacheUrl));
-
-  const photos = (MEMORIES.photos || []).map((p) => p.src);
-  const photoPromise = (async () => {
-    for (let i = 0; i < photos.length; i += 4) {
-      await Promise.all(photos.slice(i, i + 4).map(preloadImage));
-    }
-  })();
-
-  await Promise.all([videoPromise, photoPromise]);
+  videos.forEach(preloadVideoBlob);
 };

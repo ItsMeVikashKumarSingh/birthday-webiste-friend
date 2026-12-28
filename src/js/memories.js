@@ -1,4 +1,5 @@
 import { MEMORIES } from "./memoriesData.js";
+import { getCachedVideoUrl, whenVideoReady } from "./preload.js";
 
 const TAPES = [
   new URL("../resources/stickers/tape-1.webp", import.meta.url).href,
@@ -58,11 +59,18 @@ const createVideoCard = (vid, idx, musicAudio, isMusicManuallyMuted, isSpotlight
   card.appendChild(tape);
 
   const videoEl = document.createElement("video");
-  videoEl.src = `${vid.src}#t=0.5`;
+  videoEl.src = `${getCachedVideoUrl(vid.src)}#t=0.5`;
   videoEl.controls = true;
   videoEl.playsInline = true;
   videoEl.preload = "auto";
   videoEl.muted = false; // Keep original sound ON
+
+  // If Blob finishes downloading while she hasn't started playing, swap to instant RAM blob
+  whenVideoReady(vid.src).then((blobUrl) => {
+    if (blobUrl !== vid.src && videoEl.paused && videoEl.currentTime === 0 && !videoEl.src.startsWith("blob:")) {
+      videoEl.src = `${blobUrl}#t=0.5`;
+    }
+  });
 
   attachVideoAudioSync(videoEl, musicAudio, isMusicManuallyMuted);
   card.appendChild(videoEl);
@@ -292,11 +300,17 @@ export const initMemoryVideosGallery = (musicAudio, isMusicManuallyMuted) => {
     card.className = "coverflow-card";
 
     const videoEl = document.createElement("video");
-    videoEl.src = `${vid.src}#t=0.5`;
+    videoEl.src = `${getCachedVideoUrl(vid.src)}#t=0.5`;
     videoEl.controls = true;
     videoEl.playsInline = true;
     videoEl.preload = "auto";
     videoEl.muted = false; // Original sound ON
+
+    whenVideoReady(vid.src).then((blobUrl) => {
+      if (blobUrl !== vid.src && videoEl.paused && videoEl.currentTime === 0 && !videoEl.src.startsWith("blob:")) {
+        videoEl.src = `${blobUrl}#t=0.5`;
+      }
+    });
 
     attachVideoAudioSync(videoEl, musicAudio, isMusicManuallyMuted);
     card.appendChild(videoEl);
